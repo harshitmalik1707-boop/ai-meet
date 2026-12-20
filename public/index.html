@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Meet powered by Copilot</title>
+  <style>
+    *{box-sizing:border-box} :root{font-family:Segoe UI,Arial,sans-serif;color:#202124;background:#fff} body{margin:0;min-width:320px} button,input{font:inherit} button{cursor:pointer}
+    .dashboard{min-height:100vh;background:radial-gradient(circle at 82% 18%,#edf4fe70,transparent 25rem),linear-gradient(135deg,#fff 55%,#fbfcff)}
+    .header{height:72px;display:flex;align-items:center;padding:0 38px;border-bottom:1px solid #edf0f4}.brand{display:flex;align-items:center;gap:11px;min-width:218px}.brand-name{font-size:22px;font-weight:650}.brand-mark{width:38px;height:38px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:7px;border-radius:11px;background:linear-gradient(135deg,#4285f4,#5b9cf8);box-shadow:0 5px 14px #4285f433}.brand-mark i{background:#fff;border-radius:2px}.brand-mark i:nth-child(2){background:#a8c7fa}.brand-mark i:nth-child(3){background:#34a853}.brand-mark i:nth-child(4){background:#ea4335}.nav{display:flex;gap:24px;margin-left:30px}.nav button,.signin{border:0;background:none;color:#3c4043;font-size:14px}.header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}.apps{width:40px;height:40px;border:0;border-radius:50%;background:none;color:#777;font-size:16px}.avatar{width:40px;height:40px;border:0;border-radius:50%;background:#2f5f87;color:#fff;font-weight:700}
+    .main{max-width:1180px;min-height:calc(100vh - 72px);margin:auto;display:grid;grid-template-columns:43% 57%;align-items:center;gap:24px;padding:40px 24px 64px}.hero{max-width:480px}.eyebrow{display:inline-block;color:#1a73e8;background:#edf4fe;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;margin-bottom:20px}.hero h1{margin:0 0 18px;font-size:68px;line-height:1.03;letter-spacing:-3.5px}.hero h1 span{color:#1a73e8}.hero p{max-width:440px;color:#5f6368;font-size:17px;line-height:1.55;margin:0 0 28px}.actions{display:flex;gap:12px}.new,.joinbox{height:48px;border-radius:8px}.new{border:0;background:#1a73e8;color:#fff;padding:0 18px;font-weight:650}.joinbox{display:flex;align-items:center;border:1px solid #dadce0;background:#fff;overflow:hidden}.joinbox input{width:112px;height:100%;border:0;outline:0;padding:0 12px}.joinbox button{height:100%;border:0;background:#fff;color:#1a73e8;padding:0 12px;font-weight:700}.schedule{border:0;background:none;color:#1a73e8;margin-top:18px;padding:8px 0;font-weight:650}
+    .preview{position:relative}.window{height:430px;border:1px solid #dde3eb;border-radius:18px;background:#20252a;padding:12px 12px 16px;box-shadow:0 28px 70px #233e601f}.wtop{height:35px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#dfe3e8;font-size:11px}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#777f87}.grid{height:320px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{position:relative;border-radius:8px;overflow:hidden;display:grid;place-items:center}.coral{background:linear-gradient(145deg,#d9ab91,#8f5f50)}.blue{background:linear-gradient(145deg,#91b9cf,#4d7389)}.violet{background:linear-gradient(145deg,#b2a1cf,#69577f)}.mint{background:linear-gradient(145deg,#91bdb1,#557970)}.head{width:56px;height:62px;border-radius:48%;background:#bd856d;border:8px solid #462d2620;margin-top:150px;z-index:2}.body{width:130px;height:78px;border-radius:70px 70px 12px 12px;background:#31566a;margin-top:-8px}.tile:nth-child(2) .head{background:#d0a083}.tile:nth-child(2) .body{background:#d9dfe4}.tile:nth-child(3) .head{background:#8f684f}.tile:nth-child(3) .body{background:#d4c8e6}.initials{width:72px;height:72px;border-radius:50%;background:#ffffffdc;color:#555;display:grid;place-items:center;font-weight:700}.tile-name{position:absolute;left:8px;bottom:7px;color:#fff;font-size:9px}.summary{position:absolute;right:-28px;bottom:-26px;width:280px;height:74px;display:flex;align-items:center;gap:10px;padding:12px;background:#fff;border:1px solid #edf0f4;border-radius:12px;box-shadow:0 14px 34px #3c404329}.summaryicon{width:38px;height:38px;border-radius:10px;background:#edf4fe;color:#1a73e8;display:grid;place-items:center}.summary strong{font-size:12px}.summary p{margin:3px 0 0;color:#777b80;font-size:10px}
+    .meeting{display:none;height:100vh;min-height:600px;background:#202124;color:#fff;grid-template-rows:64px 1fr 86px}.meeting.active{display:grid}.meeting-header{display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #303134}.meeting-header .brand-mark{width:32px;height:32px;padding:6px}.meeting-header .brand-name{color:#fff;font-size:18px}.meeting-header .brand{min-width:auto}.meeting-info{margin-left:28px;display:flex;flex-direction:column;gap:3px}.meeting-info strong{font-size:13px}.meeting-info span{color:#bdc1c6;font-size:11px}.meeting-actions{margin-left:auto}.meeting-actions button{height:36px;border:1px solid #4a4d52;background:#2d2f31;color:#fff;border-radius:18px;padding:0 12px}.meeting-stage{min-height:0;padding:14px 16px}.meeting-grid{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px}.mtile{position:relative;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.mtile .head{width:78px;height:84px;margin:0 0 -10px}.mtile .body{width:180px;height:110px;border-radius:90px 90px 16px 16px}.mtile.blue .head{background:#d3a98a}.mtile.blue .body{background:#dce4ea}.mtile.violet .head{background:#966849}.mtile.violet .body{background:#c9bed9}.mtile.mint .body{background:#557970}.mtile-name{position:absolute;left:10px;bottom:8px;font-size:12px}.toolbar{display:flex;align-items:center;justify-content:center;gap:7px;border-top:1px solid #303134}.toolbar button{width:44px;height:44px;border:0;border-radius:22px;background:#3c4043;color:#fff;font-size:17px}.toolbar .off{background:#ea4335}.toolbar .leave{width:58px;background:#ea4335}.sidepanel{display:none;position:absolute;right:16px;top:78px;bottom:100px;width:340px;background:#fff;color:#202124;border-radius:12px;z-index:20;padding:16px}.sidepanel.active{display:block}.sidepanel h3{margin:0 0 18px}.sidepanel p{font-size:13px;line-height:1.5}.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#202124;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px}
+    @media(max-width:900px){.nav{display:none}.main{grid-template-columns:1fr}.hero{text-align:center;margin:auto}.hero p{margin-inline:auto}.actions{justify-content:center}.schedule{margin-inline:auto}.preview{max-width:620px;width:100%;margin:10px auto 40px}}
+    .signin-overlay{display:none;position:fixed;inset:0;z-index:100;background:#20212480;align-items:center;justify-content:center;padding:20px}.signin-overlay.active{display:flex}.signin-card{width:min(420px,100%);background:#fff;border-radius:20px;padding:32px;box-shadow:0 24px 80px #20212455}.signin-card .brand{justify-content:center;min-width:0;margin-bottom:22px}.signin-card h2{margin:0;text-align:center;font-size:24px}.signin-card .subtitle{margin:8px 0 24px;text-align:center;color:#5f6368;font-size:14px}.signin-field{display:block;margin-bottom:14px}.signin-field span{display:block;margin-bottom:7px;color:#3c4043;font-size:12px;font-weight:700}.signin-field input{width:100%;height:48px;border:1px solid #dadce0;border-radius:8px;padding:0 13px;outline:none}.signin-field input:focus{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e815}.signin-row{display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;font-size:12px}.signin-row label{display:flex;align-items:center;gap:6px}.signin-row button{border:0;background:none;color:#1a73e8}.signin-submit{width:100%;height:48px;border:0;border-radius:24px;background:#1a73e8;color:#fff;font-weight:700}.signin-close{float:right;border:0;background:none;color:#5f6368;font-size:20px}.divider{display:flex;align-items:center;gap:10px;margin:18px 0;color:#9aa0a6;font-size:11px}.divider:before,.divider:after{content:"";height:1px;background:#e4e7eb;flex:1}.google-button{width:100%;height:46px;border:1px solid #dadce0;border-radius:24px;background:#fff;color:#3c4043;font-weight:650}
+    .dashboard{background-color:#f2f5ff;background-image:radial-gradient(ellipse at 12% 10%,#dce8ff 0,transparent 35%),radial-gradient(ellipse at 88% 78%,#e4dcff 0,transparent 33%),linear-gradient(135deg,#f9fbff,#f1f3fc)}
+    .header{background:#ffffffb8;backdrop-filter:blur(16px);border-bottom-color:#dfe5f0}
+    .tile,.mtile{background-size:cover;background-position:center 38%;background-repeat:no-repeat}
+    .tile:before,.mtile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07111a08 38%,#07111a8c);z-index:1}
+    .tile .head,.tile .body,.tile .initials,.mtile .head,.mtile .body,.mtile .initials{display:none}
+    .tile.coral,.mtile.coral{background-image:url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=90")}
+    .tile.blue,.mtile.blue{background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=90")}
+    .tile.violet,.mtile.violet{background-image:url("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=90")}
+    .tile.mint,.mtile.mint{background-image:url("https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=90")}
+    .tile-name,.mtile-name{z-index:2;background:#11182780;padding:5px 8px;border-radius:6px;left:8px;bottom:8px}
+    .self-tile{background:linear-gradient(145deg,#364968,#202a3c)!important}
+    .self-tile:before{background:linear-gradient(180deg,#07111a08 38%,#07111a8c)}
+    .self-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:0}
+    .self-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+    .self-avatar{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:clamp(34px,7vw,72px);font-weight:600;z-index:1}
+    .self-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;max-width:85%;padding:10px 14px;border-radius:8px;background:#111827b8;color:#fff;text-align:center;font-size:13px}
+    .photo-link{position:absolute;right:10px;top:10px;z-index:3;border:0;border-radius:16px;background:#111827bb;color:#fff;padding:7px 10px;font-size:11px}
+    :root{color:#eef4ff;background:#050914}
+    body{background:#050914}
+    .dashboard{background-color:#050914;background-image:radial-gradient(ellipse at 12% 10%,#102650 0,transparent 37%),radial-gradient(ellipse at 88% 78%,#101d3c 0,transparent 34%),linear-gradient(135deg,#050914,#080f20 58%,#070b17);color:#eef4ff}
+    .header{background:#070d1bdc;border-bottom-color:#1d2b45}
+    .brand-name,.hero h1{color:#f4f7ff}
+    .nav button,.signin{color:#c1cde0}
+    .nav button:hover,.signin:hover{color:#75aaff}
+    .apps{color:#b5c3da}
+    .avatar{background:#183c73;color:#eaf2ff}
+    .eyebrow{color:#8cb9ff;background:#10264a}
+    .hero p{color:#aab8cf}
+    .joinbox{background:#0b1425;border-color:#263956}
+    .joinbox input,.joinbox button{background:#0b1425;color:#e8efff}
+    .joinbox input::placeholder{color:#91a1bb}
+    .joinbox button{color:#82b2ff}
+    .new{background:#246be8}
+    .schedule{color:#82b2ff}
+    .window{border-color:#263956;box-shadow:0 28px 70px #0008}
+    .summary{background:#101a2d;border-color:#253652;color:#eff4ff}
+    .summary p{color:#a8b6ce}
+    .summaryicon{background:#142c52;color:#8bb7ff}
+    .signin-card{background:#0d1729;color:#eef4ff;border:1px solid #263956}
+    .signin-card .subtitle{color:#aab8cf}
+    .signin-field span{color:#d8e2f2}
+    .signin-field input{background:#080f1c;border-color:#30415c;color:#f1f5ff}
+    .signin-field input::placeholder{color:#8292aa}
+    .signin-row{color:#c1cde0}
+    .google-button{background:#111e33;border-color:#344766;color:#e5edfc}
+    .divider:before,.divider:after{background:#293a55}
+    .signin-close{color:#bdc9dc}
+    .sidepanel{background:#0d1729;color:#eef4ff;border:1px solid #293a55}
+    .panel-header{border-color:#293a55}
+    .person-row{border-color:#202f47}
+    .person-row span,.person-row>.icon{color:#9baac0}
+    .chat-message p{color:#bac6d8}
+    .chat-compose{background:#080f1c;border-color:#344766}
+    .chat-compose input{background:transparent;color:#eef4ff}
+    .chat-compose input::placeholder{color:#8798b2}
+    @media(max-width:620px){.header{height:64px;padding:0 20px}.signin,.header .apps{display:none}.main{padding:28px 18px 40px}.hero h1{font-size:43px}.hero p{font-size:15px}.actions{flex-direction:column}.new,.joinbox{width:100%}.joinbox input{flex:1}.window{height:330px}.grid{height:220px}.grid .tile:nth-child(n+3){display:none}.summary{right:8px}.meeting-info span{display:none}.meeting-actions button{font-size:0;width:36px}.meeting-grid{grid-template-columns:1fr 1fr}.mtile:nth-child(n+3){display:none}.sidepanel{width:calc(100% - 16px);left:8px}.toolbar button:nth-child(3),.toolbar button:nth-child(5),.toolbar button:nth-child(8){display:none}}
+  </style>
+</head>
+<body>
+  <div class="dashboard" id="dashboard">
+    <header class="header">
+      <div class="brand"><div class="brand-mark"><i></i><i></i><i></i><i></i></div><span class="brand-name">AI Meet</span></div>
+      <nav class="nav"><button>Solutions⌄</button><button>Resources⌄</button><button>Pricing</button></nav>
+      <div class="header-actions"><button class="signin" id="openSignIn">Sign in</button><button class="apps">•••</button><button class="avatar" id="profileSignIn">JD</button></div>
+    </header>
+    <main class="main">
+      <section class="hero">
+        <div class="eyebrow">✦ &nbsp;Copilot-powered meetings</div>
+        <h1>Meet brilliantly.<br>Stay <span>connected.</span></h1>
+        <p>Crystal-clear video meetings with intelligent summaries, live notes, and insights that keep every conversation moving.</p>
+        <div class="actions"><button class="new" id="newMeeting">● &nbsp; New meeting</button><div class="joinbox"><input id="code" placeholder="Enter a code"><button id="join">Join</button></div></div>
+        <button class="schedule" id="schedule">▦ &nbsp; Schedule for later</button>
+      </section>
+      <section class="preview">
+        <div class="window">
+          <div class="wtop"><div class="dots"><i></i><i></i><i></i></div><span>Product sync</span><span>•••</span></div>
+          <div class="grid">
+            <div class="tile coral"><div class="head"></div><div class="body"></div><span class="tile-name">Maya Chen</span></div>
+            <div class="tile blue"><div class="head"></div><div class="body"></div><span class="tile-name">Jordan Lee</span></div>
+            <div class="tile violet"><div class="head"></div><div class="body"></div><span class="tile-name">Alex Rivera</span></div>
+            <div class="tile mint"><div class="initials">PS</div><span class="tile-name">Priya Shah</span></div>
+          </div>
+        </div>
+        <div class="summary"><div class="summaryicon">✦</div><div><strong>Copilot summary</strong><p>Next steps: finalize launch timeline</p></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="meeting" id="meeting">
+    <header class="meeting-header">
+      <div class="brand"><div class="brand-mark"><i></i><i></i><i></i><i></i></div><span class="brand-name">AI Meet</span></div>
+      <div class="meeting-info"><strong>Product design sync</strong><span>10:32 AM · meet.ai/tdg-kvpm-qwx</span></div>
+      <div class="meeting-actions"><button id="copy">⧉ &nbsp; Copy link</button></div>
+    </header>
+    <main class="meeting-stage">
+      <div class="meeting-grid">
+        <div class="mtile coral"><div class="head"></div><div class="body"></div><span class="mtile-name">Maya Chen</span></div>
+        <div class="mtile self-tile" id="selfTile"><video class="self-video" id="selfVideo" autoplay playsinline muted hidden></video><img class="self-photo" id="selfPhoto" alt="Your selected meeting photo" hidden><span class="self-avatar" id="selfAvatar">JD</span><span class="self-hint" id="selfHint">Your camera is off<br>Turn it on below to preview your video</span><button class="photo-link" id="choosePhoto">Use a photo</button><input id="photoFile" type="file" accept="image/*" hidden><span class="mtile-name">You</span></div>
+        <div class="mtile violet"><div class="head"></div><div class="body"></div><span class="mtile-name">Alex Rivera</span></div>
+        <div class="mtile mint"><div class="initials">PS</div><span class="mtile-name">Priya Shah ♭</span></div>
+      </div>
+      <aside class="sidepanel" id="sidepanel"><h3 id="panelTitle">Copilot</h3><p><strong>Meeting summary</strong><br>The team approved the final designs and discussed the October rollout timeline.</p><p><strong>Copilot’s next steps</strong><br>1. Share the revised timeline<br>2. Confirm launch owners<br>3. Schedule the final review</p></aside>
+    </main>
+    <footer class="toolbar">
+      <button id="mic" aria-label="Toggle microphone" title="Toggle microphone">♩</button><button id="camera" aria-label="Turn on camera" title="Turn on camera">●</button><button>CC</button><button id="share">▣</button><button id="copilot">✦</button><button id="chat">◫</button><button id="people">♙</button><button>•••</button><button class="leave" id="leave">☎</button>
+    </footer>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="signin-overlay" id="signinOverlay" role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+    <div class="signin-card">
+      <button class="signin-close" id="closeSignIn" aria-label="Close sign in">×</button>
+      <div class="brand">
+        <div class="brand-mark"><i></i><i></i><i></i><i></i></div>
+        <span class="brand-name">AI Meet</span>
+      </div>
+      <h2 id="signinTitle">Sign in</h2>
+      <p class="subtitle">Use your account to join and manage meetings</p>
+      <button class="google-button" id="googleSignIn">G &nbsp; Continue with Google</button>
+      <div class="divider">or</div>
+      <label class="signin-field"><span>Email address</span><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+      <label class="signin-field"><span>Password</span><input id="password" type="password" placeholder="Enter password" autocomplete="current-password"></label>
+      <div class="signin-row">
+        <label><input type="checkbox" checked> Keep me signed in</label>
+        <button type="button" id="forgotPassword">Forgot password?</button>
+      </div>
+      <button class="signin-submit" id="signinSubmit">Sign in</button>
+    </div>
+  </div>
+  <script>
+    const dashboard=document.getElementById('dashboard'),meeting=document.getElementById('meeting'),toast=document.getElementById('toast'),cameraButton=document.getElementById('camera'),selfVideo=document.getElementById('selfVideo'),selfPhoto=document.getElementById('selfPhoto'),selfAvatar=document.getElementById('selfAvatar'),selfHint=document.getElementById('selfHint'),photoFile=document.getElementById('photoFile'),choosePhoto=document.getElementById('choosePhoto');
+    let cameraStream=null;
+    let selectedPhoto=false;
+    function enter(){dashboard.style.display='none';meeting.classList.add('active')}
+    function notify(text){toast.textContent=text;toast.hidden=false;setTimeout(()=>toast.hidden=true,1600)}
+    function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}selfVideo.srcObject=null;selfVideo.hidden=true;selfPhoto.hidden=!selectedPhoto;selfAvatar.hidden=selectedPhoto;selfHint.hidden=selectedPhoto;cameraButton.classList.remove('off');cameraButton.setAttribute('aria-label','Turn on camera');cameraButton.title='Turn on camera'}
+    document.getElementById('newMeeting').onclick=enter;
+    document.getElementById('join').onclick=()=>{if(document.getElementById('code').value.trim())enter()};
+    document.getElementById('leave').onclick=()=>{stopCamera();meeting.classList.remove('active');dashboard.style.display='block';document.getElementById('sidepanel').classList.remove('active')};
+    choosePhoto.onclick=()=>photoFile.click();
+    photoFile.onchange=()=>{
+      const file=photoFile.files&&photoFile.files[0];
+      if(!file)return;
+      if(!file.type.startsWith('image/')){notify('Choose an image file');photoFile.value='';return}
+      if(file.size>5*1024*1024){notify('Choose a photo smaller than 5 MB');photoFile.value='';return}
+      const reader=new FileReader();
+      reader.onload=()=>{stopCamera();selfPhoto.src=reader.result;selectedPhoto=true;selfPhoto.hidden=false;selfAvatar.hidden=true;selfHint.hidden=true;choosePhoto.textContent='Change photo'};
+      reader.onerror=()=>notify('Could not read that photo');
+      reader.readAsDataURL(file);
+    };
+    document.getElementById('schedule').onclick=()=>notify('Meeting scheduled');
+    document.getElementById('copy').onclick=()=>notify('Meeting link copied');
+    document.getElementById('mic').onclick=e=>e.currentTarget.classList.toggle('off');
+    cameraButton.onclick=async()=>{
+      if(cameraStream){stopCamera();notify('Camera turned off');return}
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){notify('Camera needs a secure browser connection');return}
+      try{
+        cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+        selfVideo.srcObject=cameraStream;
+        selfVideo.hidden=false;
+        selfPhoto.hidden=true;
+        selfAvatar.hidden=true;
+        selfHint.hidden=true;
+        cameraButton.classList.add('off');
+        cameraButton.setAttribute('aria-label','Turn off camera');
+        cameraButton.title='Turn off camera';
+      }catch(error){
+        cameraStream=null;
+        stopCamera();
+        if(error.name==='NotAllowedError'||error.name==='PermissionDeniedError')notify('Allow camera access in your browser to show your video');
+        else if(error.name==='NotFoundError'||error.name==='DevicesNotFoundError')notify('No camera was found on this device');
+        else notify('Could not start camera. Check browser permissions');
+      }
+    };
+    document.getElementById('share').onclick=e=>e.currentTarget.classList.toggle('off');
+    const panel=document.getElementById('sidepanel'),title=document.getElementById('panelTitle');
+    document.getElementById('chat').onclick=()=>{title.textContent='In-call messages';panel.classList.toggle('active')};
+    document.getElementById('people').onclick=()=>{title.textContent='People (4)';panel.classList.toggle('active')};
+    document.getElementById('copilot').onclick=()=>{title.textContent='Copilot';panel.classList.toggle('active')};
+    const signinOverlay=document.getElementById('signinOverlay');
+    const openSignin=()=>{signinOverlay.classList.add('active');document.getElementById('email').focus()};
+    document.getElementById('openSignIn').onclick=openSignin;
+    document.getElementById('profileSignIn').onclick=openSignin;
+    document.getElementById('closeSignIn').onclick=()=>signinOverlay.classList.remove('active');
+    signinOverlay.onclick=e=>{if(e.target===signinOverlay)signinOverlay.classList.remove('active')};
+    document.getElementById('forgotPassword').onclick=()=>notify('Password recovery link sent');
+    document.getElementById('googleSignIn').onclick=()=>{notify('Signed in with Google');signinOverlay.classList.remove('active');document.getElementById('profileSignIn').textContent='JD'};
+    document.getElementById('signinSubmit').onclick=()=>{
+      const email=document.getElementById('email').value.trim();
+      const password=document.getElementById('password').value;
+      if(!email||!password){notify('Enter your email and password');return}
+      notify('Signed in successfully');
+      signinOverlay.classList.remove('active');
+    };
+  </script>
+</body>
+</html>
