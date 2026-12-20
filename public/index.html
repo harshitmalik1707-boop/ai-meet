@@ -107,6 +107,7 @@
     .background-options button{min-height:62px;border:1px solid #344866;border-radius:10px;color:#e5edfc;text-align:left;padding:9px;background:#111e33}
     .background-options button.active{border-color:#80b2ff;box-shadow:0 0 0 2px #80b2ff33}
     .background-options button span{display:block;color:#aab8cf;font-size:11px;margin-top:4px}
+    .background-options button.background-blur-option{grid-column:1/-1}
     .emoji-picker{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
     .emoji-picker button{width:34px;height:32px;padding:0;border:1px solid #344866;border-radius:8px;background:#111e33;font-size:18px}
     .local-chat-note{color:#91a2bc;font-size:11px;margin:0 0 8px}
@@ -199,7 +200,7 @@
     </header>
     <main class="meeting-stage">
       <div class="meeting-grid">
-        <div class="mtile self-tile" id="selfTile"><video class="self-video" id="selfVideo" autoplay playsinline muted hidden></video><img class="self-photo" id="selfPhoto" alt="Your selected meeting photo" hidden><span class="self-avatar" id="selfAvatar"></span><span class="self-hint" id="selfHint">Set your name or photo in Profile<br>Turn on the camera below for a live preview</span><button class="photo-link" id="choosePhoto">Use a photo</button><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><span class="mtile-name" id="selfName">Your name</span></div>
+        <div class="mtile self-tile" id="selfTile"><video class="self-video" id="selfVideo" autoplay playsinline muted hidden></video><canvas class="self-video" id="blurCanvas" hidden aria-label="AI-blurred camera preview"></canvas><img class="self-photo" id="selfPhoto" alt="Your selected meeting photo" hidden><span class="self-avatar" id="selfAvatar"></span><span class="self-hint" id="selfHint">Set your name or photo in Profile<br>Turn on the camera below for a live preview</span><button class="photo-link" id="choosePhoto">Use a photo</button><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><span class="mtile-name" id="selfName">Your name</span></div>
         <div class="mtile waiting-tile" id="waitingTile"><div class="waiting-icon">＋</div><strong>Waiting for others to join</strong><small>Share your meeting link to invite people</small><button id="inviteButton">Copy invite link</button></div>
         <div class="screen-share-card" id="screenShareCard" hidden><video id="screenVideo" autoplay playsinline muted></video><span>You’re sharing your screen</span></div>
       </div>
@@ -260,7 +261,9 @@
   </div>
   <script>
     const dashboard=document.getElementById('dashboard'),meeting=document.getElementById('meeting'),toast=document.getElementById('toast'),cameraButton=document.getElementById('camera'),selfVideo=document.getElementById('selfVideo'),selfPhoto=document.getElementById('selfPhoto'),selfAvatar=document.getElementById('selfAvatar'),selfHint=document.getElementById('selfHint'),photoFile=document.getElementById('photoFile'),choosePhoto=document.getElementById('choosePhoto'),selfTile=document.getElementById('selfTile'),selfName=document.getElementById('selfName'),profileNameInput=document.getElementById('profileName'),profileImage=document.getElementById('profileImage'),profileInitials=document.getElementById('profileInitials'),profilePhotoInput=document.getElementById('profilePhotoInput'),recordButton=document.getElementById('record'),recordingStatus=document.getElementById('recordingStatus'),reviewOverlay=document.getElementById('reviewOverlay'),recordingPreview=document.getElementById('recordingPreview'),recipientEmail=document.getElementById('recipientEmail'),recordingDetails=document.getElementById('recordingDetails'),micButton=document.getElementById('mic'),meetingGrid=document.querySelector('.meeting-grid'),sidePanel=document.getElementById('sidepanel'),panelTitle=document.getElementById('panelTitle'),panelContent=document.getElementById('panelContent');
+    const blurCanvas=document.getElementById('blurCanvas'),blurContext=blurCanvas.getContext('2d'),foregroundCanvas=document.createElement('canvas'),foregroundContext=foregroundCanvas.getContext('2d');
     let cameraStream=null,micStream=null,shareStream=null,activeMeetingId='',activeMeetingTitle='Instant meeting';
+    let selfieSegmentation=null,segmentationScriptPromise=null,blurInitialization=null,blurActive=false,blurFrameId=0,blurFramePending=false,blurGeneration=0,recordingVideoStream=null;
     let chatMessages=[];
     let selectedPhoto=false;
     let activeRecorder=null,recordingStream=null,recordingOwnedStream=null,recordingParts=[],recordedBlob=null,recordingUrl='',recordingStartedAt=0,discardRecording=false;
@@ -330,8 +333,94 @@
         reader.readAsDataURL(file);
       });
     }
-    function stopCamera(){if(cameraStream){const closingStream=cameraStream;closingStream.getTracks().forEach(track=>track.stop());if(micStream===closingStream)micStream=null;cameraStream=null}selfVideo.srcObject=null;selfVideo.hidden=true;selfPhoto.hidden=!selectedPhoto;selfAvatar.hidden=selectedPhoto;selfHint.hidden=selectedPhoto;cameraButton.classList.add('off');cameraButton.setAttribute('aria-label','Turn on camera');cameraButton.title='Turn on camera'}
-    function showCamera(stream){cameraStream=stream;selfVideo.srcObject=stream;selfVideo.hidden=false;selfPhoto.hidden=true;selfAvatar.hidden=true;selfHint.hidden=true;cameraButton.classList.remove('off');cameraButton.setAttribute('aria-label','Turn off camera');cameraButton.title='Turn off camera'}
+    const segmentationCdnRoot='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747';
+    function loadSegmentationScript(){
+      if(window.SelfieSegmentation)return Promise.resolve(window.SelfieSegmentation);
+      if(!segmentationScriptPromise){
+        segmentationScriptPromise=new Promise((resolve,reject)=>{
+          const script=document.createElement('script');
+          script.src=`${segmentationCdnRoot}/selfie_segmentation.js`;script.crossOrigin='anonymous';
+          script.onload=()=>window.SelfieSegmentation?resolve(window.SelfieSegmentation):reject(new Error('The AI background blur library did not initialize'));
+          script.onerror=()=>reject(new Error('Could not download the AI background blur library'));
+          document.head.appendChild(script);
+        }).catch(error=>{segmentationScriptPromise=null;throw error});
+      }
+      return segmentationScriptPromise;
+    }
+    function drawBlurFrame(results){
+      if(!blurActive)return;
+      const width=selfVideo.videoWidth,height=selfVideo.videoHeight;
+      if(!width||!height)return;
+      if(blurCanvas.width!==width||blurCanvas.height!==height){blurCanvas.width=width;blurCanvas.height=height;foregroundCanvas.width=width;foregroundCanvas.height=height}
+      foregroundContext.globalCompositeOperation='source-over';foregroundContext.clearRect(0,0,width,height);
+      foregroundContext.drawImage(results.segmentationMask,0,0,width,height);
+      foregroundContext.globalCompositeOperation='source-in';foregroundContext.drawImage(results.image,0,0,width,height);
+      foregroundContext.globalCompositeOperation='source-over';
+      blurContext.clearRect(0,0,width,height);blurContext.filter='blur(14px)';blurContext.drawImage(results.image,0,0,width,height);blurContext.filter='none';
+      blurContext.drawImage(foregroundCanvas,0,0,width,height);
+    }
+    async function processBlurFrames(){
+      if(!blurActive||!cameraStream||!selfieSegmentation)return;
+      if(selfVideo.readyState>=2&&!blurFramePending){
+        blurFramePending=true;
+        try{await selfieSegmentation.send({image:selfVideo})}
+        catch(error){blurFramePending=false;if(blurActive){disableCameraBlur(false);localStorage.removeItem('aiMeet.backgroundEffect');setBlurButtonState(false);notify('AI background blur stopped. Check your camera and connection.')}return}
+        blurFramePending=false;
+      }
+      if(blurActive)blurFrameId=requestAnimationFrame(processBlurFrames);
+    }
+    async function enableCameraBlur(){
+      if(!cameraStream)throw new Error('Turn on the camera before blurring your background');
+      if(blurActive)return;
+      if(blurInitialization){await blurInitialization;if(!blurActive&&cameraStream)return enableCameraBlur();return}
+      const sourceStream=cameraStream,generation=++blurGeneration;
+      blurInitialization=(async()=>{
+        if(!blurContext||!foregroundContext)throw new Error('Canvas effects are not supported in this browser');
+        await selfVideo.play();
+        let instance=selfieSegmentation;
+        if(!instance){
+          const Segmentation=await loadSegmentationScript();instance=new Segmentation({locateFile:path=>`${segmentationCdnRoot}/${path}`});
+          instance.setOptions({modelSelection:1,selfieMode:false});instance.onResults(drawBlurFrame);
+          try{await instance.initialize()}
+          catch(error){await instance.close().catch(closeError=>console.warn('Could not close the AI blur model',closeError));throw error}
+        }else instance.reset();
+        if(generation!==blurGeneration||cameraStream!==sourceStream){if(instance!==selfieSegmentation)await instance.close();return}
+        selfieSegmentation=instance;blurCanvas.width=selfVideo.videoWidth||640;blurCanvas.height=selfVideo.videoHeight||480;
+        foregroundCanvas.width=blurCanvas.width;foregroundCanvas.height=blurCanvas.height;
+        blurActive=true;selfVideo.hidden=true;blurCanvas.hidden=false;processBlurFrames();
+      })().catch(error=>{disableCameraBlur(false);throw new Error(`Could not start AI background blur: ${error.message||'model initialization failed'}`)}).finally(()=>{blurInitialization=null});
+      return blurInitialization;
+    }
+    function stopRecordingVideoStream(){
+      if(recordingVideoStream){recordingVideoStream.getTracks().forEach(track=>track.stop());recordingVideoStream=null}
+    }
+    function disableCameraBlur(clearPreference=true){
+      blurGeneration++;blurActive=false;
+      if(blurFrameId)cancelAnimationFrame(blurFrameId);blurFrameId=0;blurFramePending=false;
+      if(clearPreference)localStorage.removeItem('aiMeet.backgroundEffect');
+      blurCanvas.hidden=true;blurContext.clearRect(0,0,blurCanvas.width,blurCanvas.height);
+      foregroundContext.clearRect(0,0,foregroundCanvas.width,foregroundCanvas.height);
+      selfVideo.hidden=!cameraStream;
+      stopRecordingVideoStream();
+    }
+    function setBlurButtonState(active){
+      const button=panelContent.querySelector('.background-blur-option');
+      if(button){button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))}
+    }
+    function videoTracksForRecording(){
+      if(blurActive){
+        if(typeof blurCanvas.captureStream!=='function')throw new Error('This browser cannot record a blurred camera preview');
+        recordingVideoStream=blurCanvas.captureStream(30);
+        const tracks=recordingVideoStream.getVideoTracks();if(!tracks.length)throw new Error('Could not capture the blurred camera preview');
+        return tracks;
+      }
+      return cameraStream?cameraStream.getVideoTracks():[];
+    }
+    function applySavedCameraEffect(){
+      if(cameraStream&&localStorage.getItem('aiMeet.backgroundEffect')==='blur')enableCameraBlur().catch(error=>{localStorage.removeItem('aiMeet.backgroundEffect');setBlurButtonState(false);notify(error.message)});
+    }
+    function stopCamera(){disableCameraBlur(false);if(cameraStream){const closingStream=cameraStream;closingStream.getTracks().forEach(track=>track.stop());if(micStream===closingStream)micStream=null;cameraStream=null}selfVideo.srcObject=null;selfVideo.hidden=true;selfPhoto.hidden=!selectedPhoto;selfAvatar.hidden=selectedPhoto;selfHint.hidden=selectedPhoto;cameraButton.classList.add('off');cameraButton.setAttribute('aria-label','Turn on camera');cameraButton.title='Turn on camera'}
+    function showCamera(stream){cameraStream=stream;selfVideo.srcObject=stream;selfVideo.hidden=false;blurCanvas.hidden=true;selfPhoto.hidden=true;selfAvatar.hidden=true;selfHint.hidden=true;cameraButton.classList.remove('off');cameraButton.setAttribute('aria-label','Turn off camera');cameraButton.title='Turn off camera';applySavedCameraEffect()}
     async function startCameraPreview(){
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){notify('Camera needs a secure browser connection');return}
       try{showCamera(await navigator.mediaDevices.getUserMedia({video:true,audio:false}))}
@@ -353,14 +442,15 @@
       try{
         if(cameraStream){
           if(!micStream){recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});micStream=recordingOwnedStream}
-          recordingStream=new MediaStream([...cameraStream.getVideoTracks(),...micStream.getAudioTracks()]);
+          if(localStorage.getItem('aiMeet.backgroundEffect')==='blur'&&!blurActive)await enableCameraBlur();
+          recordingStream=new MediaStream([...videoTracksForRecording(),...micStream.getAudioTracks()]);
         }else if(micStream){
           try{recordingOwnedStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false})}
           catch(error){
             if(error.name!=='NotFoundError'&&error.name!=='DevicesNotFoundError')throw error;
             recordingStream=micStream;notify('No camera found; recording audio only');
           }
-          if(recordingOwnedStream){cameraStream=recordingOwnedStream;showCamera(cameraStream);recordingStream=new MediaStream([...cameraStream.getVideoTracks(),...micStream.getAudioTracks()])}
+          if(recordingOwnedStream){cameraStream=recordingOwnedStream;showCamera(cameraStream);if(localStorage.getItem('aiMeet.backgroundEffect')==='blur')await enableCameraBlur();recordingStream=new MediaStream([...videoTracksForRecording(),...micStream.getAudioTracks()])}
         }else{
           try{recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true})}
           catch(error){
@@ -368,8 +458,9 @@
             recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true});
             notify('No camera found; recording audio only');
           }
-          recordingStream=recordingOwnedStream;micStream=recordingOwnedStream;
-          if(recordingStream.getVideoTracks().length)showCamera(recordingOwnedStream);
+          micStream=recordingOwnedStream;
+          if(recordingOwnedStream.getVideoTracks().length){showCamera(recordingOwnedStream);if(localStorage.getItem('aiMeet.backgroundEffect')==='blur')await enableCameraBlur();recordingStream=new MediaStream([...videoTracksForRecording(),...recordingOwnedStream.getAudioTracks()])}
+          else recordingStream=recordingOwnedStream;
         }
         const hasVideo=recordingStream.getVideoTracks().length>0;
         const mimeOptions=hasVideo?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']:['audio/webm;codecs=opus','audio/webm'];
@@ -383,6 +474,7 @@
         activeRecorder.onerror=()=>notify('Recording stopped because the browser reported an error');
         activeRecorder.onstop=()=>{
           const blob=new Blob(recordingParts,{type:activeRecorder.mimeType||'video/webm'});
+          stopRecordingVideoStream();
           recordingStream=null;recordingOwnedStream=null;
           recordingStatus.hidden=true;
           resetRecordButton();
@@ -398,6 +490,7 @@
         recordButton.title='Stop recording';
         notify('Recording started');
       }catch(error){
+        stopRecordingVideoStream();
         if(recordingOwnedStream)recordingOwnedStream.getTracks().forEach(track=>track.stop());
         if(micStream===recordingOwnedStream)micStream=null;
         recordingStream=null;recordingOwnedStream=null;
@@ -480,10 +573,25 @@
         const frame=document.createElement('iframe');frame.className='spotify-player';frame.title='Spotify focus music player';frame.src='https://open.spotify.com/embed/track/2i6veFyjDIodH3hgpkwxK6?utm_source=generator&theme=0';frame.loading='lazy';frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';frame.setAttribute('allowfullscreen','');panelContent.appendChild(frame);
         const link=document.createElement('a');link.href='https://open.spotify.com/track/2i6veFyjDIodH3hgpkwxK6';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open in Spotify';link.style.color='#9fc4ff';panelContent.appendChild(link);
       }else if(kind==='effects'){
-        panelParagraph('Choose a backdrop style for your local preview. The prototype frames your camera or photo against the selected scene; it does not remove the camera’s original background.');
+        panelParagraph('Choose a backdrop style or turn on AI blur. Blur processing runs on this device; camera video is not uploaded.');
         const options=document.createElement('div');options.className='background-options';
+        const blurButton=document.createElement('button');blurButton.type='button';blurButton.className='background-blur-option';blurButton.setAttribute('aria-pressed',String(localStorage.getItem('aiMeet.backgroundEffect')==='blur'));
+        const blurLabel=document.createElement('strong');blurLabel.textContent='Blur my background';
+        const blurDetail=document.createElement('span');blurDetail.textContent='AI blur · processed on this device';
+        blurButton.append(blurLabel,blurDetail);if(localStorage.getItem('aiMeet.backgroundEffect')==='blur')blurButton.classList.add('active');
+        blurButton.onclick=async()=>{
+          const enabled=localStorage.getItem('aiMeet.backgroundEffect')==='blur';
+          if(activeRecorder&&activeRecorder.state==='recording'){notify('Stop recording before changing the camera background');return}
+          if(enabled){disableCameraBlur();blurButton.classList.remove('active');blurButton.setAttribute('aria-pressed','false');notify('AI background blur off');return}
+          if(!cameraStream){notify('Turn on the camera before blurring your background');return}
+          blurButton.disabled=true;
+          try{await enableCameraBlur();localStorage.setItem('aiMeet.backgroundEffect','blur');blurButton.classList.add('active');blurButton.setAttribute('aria-pressed','true');notify('AI background blur on')}
+          catch(error){notify(error.message)}
+          finally{blurButton.disabled=false}
+        };
         const choices=[['bg-midnight','Midnight','Dark slate'],['bg-blue','Blue studio','Cool blue'],['bg-violet','Soft violet','Low contrast'],['bg-aurora','Aurora','Teal and navy']];
-        choices.forEach(([className,name,detail])=>{const button=document.createElement('button');button.type='button';button.className=className===localStorage.getItem('aiMeet.background')?'active':'';button.innerHTML=`${name}<span>${detail}</span>`;button.onclick=()=>{selfTile.classList.remove('bg-midnight','bg-blue','bg-violet','bg-aurora');selfTile.classList.add(className);localStorage.setItem('aiMeet.background',className);options.querySelectorAll('button').forEach(item=>item.classList.remove('active'));button.classList.add('active')};options.appendChild(button)});
+        choices.forEach(([className,name,detail])=>{const button=document.createElement('button');button.type='button';button.className=className===localStorage.getItem('aiMeet.background')?'active':'';button.innerHTML=`${name}<span>${detail}</span>`;button.onclick=()=>{if(activeRecorder&&activeRecorder.state==='recording'){notify('Stop recording before changing the camera background');return}if(localStorage.getItem('aiMeet.backgroundEffect')==='blur'){disableCameraBlur();localStorage.removeItem('aiMeet.backgroundEffect');blurButton.classList.remove('active');blurButton.setAttribute('aria-pressed','false')}selfTile.classList.remove('bg-midnight','bg-blue','bg-violet','bg-aurora');selfTile.classList.add(className);localStorage.setItem('aiMeet.background',className);options.querySelectorAll('button').forEach(item=>item.classList.remove('active'));button.classList.add('active')};options.appendChild(button)});
+        options.appendChild(blurButton);
         panelContent.appendChild(options);
       }
       sidePanel.classList.add('active');effectsButton.setAttribute('aria-expanded',String(kind==='effects'));
