@@ -30,6 +30,31 @@
     .self-avatar{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:clamp(34px,7vw,72px);font-weight:600;z-index:1}
     .self-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;max-width:85%;padding:10px 14px;border-radius:8px;background:#111827b8;color:#fff;text-align:center;font-size:13px}
     .photo-link{position:absolute;right:10px;top:10px;z-index:3;border:0;border-radius:16px;background:#111827bb;color:#fff;padding:7px 10px;font-size:11px}
+    .brand-mark{background:linear-gradient(145deg,#142440,#091326);border:1px solid #2b456b;box-shadow:0 6px 16px #020617aa;place-items:center}
+    .brand-mark svg{width:28px;height:28px;display:block}
+    .meeting-header .brand-mark svg{width:24px;height:24px}
+    .brand-mark i{display:none}
+    .toolbar .recording{background:#a9293b;color:#fff;box-shadow:0 0 0 3px #a9293b33}
+    .recording-status{color:#ff8793!important}
+    .review-overlay{display:none;position:fixed;inset:0;z-index:120;background:#020617cc;align-items:center;justify-content:center;padding:18px}
+    .review-overlay.active{display:flex}
+    .review-card{width:min(640px,100%);max-height:92vh;overflow:auto;background:#0d1729;color:#eef4ff;border:1px solid #293d5c;border-radius:18px;padding:22px;box-shadow:0 24px 80px #0009}
+    .review-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .review-top h2{margin:0;font-size:21px}
+    .review-close{border:0;background:#172640;color:#dce8fa;width:34px;height:34px;border-radius:50%;font-size:20px}
+    .review-copy{color:#aab8cf;font-size:13px;line-height:1.55}
+    .review-video{width:100%;max-height:300px;background:#020617;border-radius:10px;margin:6px 0 12px}
+    .review-meta{display:flex;justify-content:space-between;color:#91a6c4;font-size:12px;margin:0 0 14px}
+    .review-step{display:flex;gap:8px;color:#c6d3e6;font-size:12px;line-height:1.45;margin:7px 0}
+    .review-step b{color:#8bb7ff}
+    .review-email{display:block;margin:16px 0 10px}
+    .review-email span{display:block;font-size:12px;font-weight:650;margin-bottom:6px}
+    .review-email input{height:44px;width:100%;border:1px solid #344866;border-radius:8px;padding:0 12px;background:#080f1c;color:#fff}
+    .review-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .review-actions button{height:42px;border:0;border-radius:8px;padding:0 14px;font-weight:650}
+    .review-gmail{background:#246be8;color:#fff}
+    .review-download{background:#172640;color:#dce8fa}
+    .review-note{font-size:11px;color:#91a2bc;line-height:1.45}
     :root{color:#eef4ff;background:#050914}
     body{background:#050914}
     .dashboard{background-color:#050914;background-image:radial-gradient(ellipse at 12% 10%,#102650 0,transparent 37%),radial-gradient(ellipse at 88% 78%,#101d3c 0,transparent 34%),linear-gradient(135deg,#050914,#080f20 58%,#070b17);color:#eef4ff}
@@ -74,7 +99,7 @@
 <body>
   <div class="dashboard" id="dashboard">
     <header class="header">
-      <div class="brand"><div class="brand-mark"><i></i><i></i><i></i><i></i></div><span class="brand-name">AI Meet</span></div>
+      <div class="brand"><div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="18" height="20" rx="4" fill="#03060d" stroke="#a9c7ff" stroke-width="2.2"/><path d="m21 12 8-5v18l-8-5z" fill="#050911" stroke="#6ea7ff" stroke-width="1.5" stroke-linejoin="round"/><path d="m10 3 .9 2.4L13 6.3l-2.1.9L10 9.5l-.9-2.3L7 6.3l2.1-.9z" fill="#91bdff"/></svg></div><span class="brand-name">AI Meet</span></div>
       <nav class="nav"><button>Solutions⌄</button><button>Resources⌄</button><button>Pricing</button></nav>
       <div class="header-actions"><button class="signin" id="openSignIn">Sign in</button><button class="apps">•••</button><button class="avatar" id="profileSignIn">JD</button></div>
     </header>
@@ -102,7 +127,7 @@
   </div>
   <div class="meeting" id="meeting">
     <header class="meeting-header">
-      <div class="brand"><div class="brand-mark"><i></i><i></i><i></i><i></i></div><span class="brand-name">AI Meet</span></div>
+      <div class="brand"><div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="18" height="20" rx="4" fill="#03060d" stroke="#a9c7ff" stroke-width="2.2"/><path d="m21 12 8-5v18l-8-5z" fill="#050911" stroke="#6ea7ff" stroke-width="1.5" stroke-linejoin="round"/><path d="m10 3 .9 2.4L13 6.3l-2.1.9L10 9.5l-.9-2.3L7 6.3l2.1-.9z" fill="#91bdff"/></svg></div><span class="brand-name">AI Meet</span></div>
       <div class="meeting-info"><strong>Product design sync</strong><span>10:32 AM · meet.ai/tdg-kvpm-qwx</span></div>
       <div class="meeting-actions"><button id="copy">⧉ &nbsp; Copy link</button></div>
     </header>
@@ -116,7 +141,7 @@
       <aside class="sidepanel" id="sidepanel"><h3 id="panelTitle">Copilot</h3><p><strong>Meeting summary</strong><br>The team approved the final designs and discussed the October rollout timeline.</p><p><strong>Copilot’s next steps</strong><br>1. Share the revised timeline<br>2. Confirm launch owners<br>3. Schedule the final review</p></aside>
     </main>
     <footer class="toolbar">
-      <button id="mic" aria-label="Toggle microphone" title="Toggle microphone">♩</button><button id="camera" aria-label="Turn on camera" title="Turn on camera">●</button><button>CC</button><button id="share">▣</button><button id="copilot">✦</button><button id="chat">◫</button><button id="people">♙</button><button>•••</button><button class="leave" id="leave">☎</button>
+      <button id="mic" aria-label="Toggle microphone" title="Toggle microphone">♩</button><button id="camera" aria-label="Turn on camera" title="Turn on camera">●</button><button>CC</button><button id="share">▣</button><button id="record" aria-label="Start recording" title="Start recording">⏺</button><button id="copilot">✦</button><button id="chat">◫</button><button id="people">♙</button><button>•••</button><button class="leave" id="leave">☎</button>
     </footer>
   </div>
   <div class="toast" id="toast" hidden></div>
@@ -124,7 +149,7 @@
     <div class="signin-card">
       <button class="signin-close" id="closeSignIn" aria-label="Close sign in">×</button>
       <div class="brand">
-        <div class="brand-mark"><i></i><i></i><i></i><i></i></div>
+        <div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="18" height="20" rx="4" fill="#03060d" stroke="#a9c7ff" stroke-width="2.2"/><path d="m21 12 8-5v18l-8-5z" fill="#050911" stroke="#6ea7ff" stroke-width="1.5" stroke-linejoin="round"/><path d="m10 3 .9 2.4L13 6.3l-2.1.9L10 9.5l-.9-2.3L7 6.3l2.1-.9z" fill="#91bdff"/></svg></div>
         <span class="brand-name">AI Meet</span>
       </div>
       <h2 id="signinTitle">Sign in</h2>
@@ -140,16 +165,99 @@
       <button class="signin-submit" id="signinSubmit">Sign in</button>
     </div>
   </div>
+  <div class="review-overlay" id="reviewOverlay" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <section class="review-card">
+      <div class="review-top"><h2 id="reviewTitle">Review recording</h2><button class="review-close" id="closeReview" aria-label="Close review">×</button></div>
+      <p class="review-copy">Watch the clip and confirm the recipient before opening Gmail. This prototype records your camera and microphone only; other meeting tiles are not live streams.</p>
+      <video id="recordingPreview" class="review-video" controls playsinline></video>
+      <div class="review-meta"><span id="recordingDetails">Recording ready</span><span>Review target: 2 minutes</span></div>
+      <div class="review-step"><b>1.</b><span>Preview the recording and check the sound.</span></div>
+      <div class="review-step"><b>2.</b><span>Download the clip, then open a prefilled Gmail draft.</span></div>
+      <label class="review-email"><span>Recipient email</span><input id="recipientEmail" type="email" placeholder="name@example.com"></label>
+      <p class="review-note">For your privacy, the recording stays on this device until you attach it in Gmail. Check Gmail's attachment size limit, then review and send it yourself.</p>
+      <div class="review-actions"><button class="review-gmail" id="gmailDraft">Download &amp; open Gmail draft</button><button class="review-download" id="downloadRecording">Download recording</button></div>
+    </section>
+  </div>
   <script>
-    const dashboard=document.getElementById('dashboard'),meeting=document.getElementById('meeting'),toast=document.getElementById('toast'),cameraButton=document.getElementById('camera'),selfVideo=document.getElementById('selfVideo'),selfPhoto=document.getElementById('selfPhoto'),selfAvatar=document.getElementById('selfAvatar'),selfHint=document.getElementById('selfHint'),photoFile=document.getElementById('photoFile'),choosePhoto=document.getElementById('choosePhoto');
+    const dashboard=document.getElementById('dashboard'),meeting=document.getElementById('meeting'),toast=document.getElementById('toast'),cameraButton=document.getElementById('camera'),selfVideo=document.getElementById('selfVideo'),selfPhoto=document.getElementById('selfPhoto'),selfAvatar=document.getElementById('selfAvatar'),selfHint=document.getElementById('selfHint'),photoFile=document.getElementById('photoFile'),choosePhoto=document.getElementById('choosePhoto'),recordButton=document.getElementById('record'),reviewOverlay=document.getElementById('reviewOverlay'),recordingPreview=document.getElementById('recordingPreview'),recipientEmail=document.getElementById('recipientEmail'),recordingDetails=document.getElementById('recordingDetails'),micButton=document.getElementById('mic');
     let cameraStream=null;
     let selectedPhoto=false;
+    let activeRecorder=null,recordingStream=null,recordingOwnedStream=null,recordingParts=[],recordedBlob=null,recordingUrl='',recordingStartedAt=0,discardRecording=false;
     function enter(){dashboard.style.display='none';meeting.classList.add('active')}
     function notify(text){toast.textContent=text;toast.hidden=false;setTimeout(()=>toast.hidden=true,1600)}
     function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}selfVideo.srcObject=null;selfVideo.hidden=true;selfPhoto.hidden=!selectedPhoto;selfAvatar.hidden=selectedPhoto;selfHint.hidden=selectedPhoto;cameraButton.classList.remove('off');cameraButton.setAttribute('aria-label','Turn on camera');cameraButton.title='Turn on camera'}
+    function showCamera(stream){cameraStream=stream;selfVideo.srcObject=stream;selfVideo.hidden=false;selfPhoto.hidden=true;selfAvatar.hidden=true;selfHint.hidden=true;cameraButton.classList.add('off');cameraButton.setAttribute('aria-label','Turn off camera');cameraButton.title='Turn off camera'}
+    function resetRecordButton(){recordButton.classList.remove('recording');recordButton.textContent='⏺';recordButton.disabled=false;recordButton.setAttribute('aria-label','Start recording');recordButton.title='Start recording'}
+    function formatDuration(milliseconds){const seconds=Math.floor(milliseconds/1000);return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`}
+    function showRecordingReview(blob){
+      if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+      recordedBlob=blob;
+      recordingUrl=URL.createObjectURL(blob);
+      recordingPreview.src=recordingUrl;
+      recordingDetails.textContent=`${formatDuration(Date.now()-recordingStartedAt)} · ${(blob.size/1024/1024).toFixed(1)} MB · ${blob.type||'WebM'}`;
+      reviewOverlay.classList.add('active');
+    }
+    async function startRecording(){
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){notify('Recording needs a browser with camera and microphone support');return}
+      const hadCamera=Boolean(cameraStream);
+      try{
+        if(cameraStream){
+          recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+          recordingStream=new MediaStream([...cameraStream.getVideoTracks(),...recordingOwnedStream.getAudioTracks()]);
+        }else{
+          try{recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true})}
+          catch(error){
+            if(error.name!=='NotFoundError'&&error.name!=='DevicesNotFoundError')throw error;
+            recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true});
+            notify('No camera found; recording audio only');
+          }
+          recordingStream=recordingOwnedStream;
+          if(recordingStream.getVideoTracks().length)showCamera(recordingOwnedStream);
+        }
+        const hasVideo=recordingStream.getVideoTracks().length>0;
+        const mimeOptions=hasVideo?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']:['audio/webm;codecs=opus','audio/webm'];
+        const mimeType=mimeOptions.find(type=>MediaRecorder.isTypeSupported(type));
+        activeRecorder=mimeType?new MediaRecorder(recordingStream,{mimeType}):new MediaRecorder(recordingStream);
+        recordingParts=[];
+        discardRecording=false;
+        recordingStartedAt=Date.now();
+        recordingStream.getAudioTracks().forEach(track=>{track.enabled=!micButton.classList.contains('off')});
+        activeRecorder.ondataavailable=event=>{if(event.data&&event.data.size)recordingParts.push(event.data)};
+        activeRecorder.onerror=()=>notify('Recording stopped because the browser reported an error');
+        activeRecorder.onstop=()=>{
+          const blob=new Blob(recordingParts,{type:activeRecorder.mimeType||'video/webm'});
+          if(recordingOwnedStream)recordingOwnedStream.getAudioTracks().forEach(track=>track.stop());
+          recordingStream=null;recordingOwnedStream=null;
+          resetRecordButton();
+          if(!discardRecording&&blob.size)showRecordingReview(blob);
+          else if(!blob.size)notify('No recording data was captured');
+          activeRecorder=null;
+        };
+        activeRecorder.start(1000);
+        recordButton.classList.add('recording');
+        recordButton.textContent='■';
+        recordButton.setAttribute('aria-label','Stop recording');
+        recordButton.title='Stop recording';
+        notify('Recording started');
+      }catch(error){
+        if(recordingOwnedStream)recordingOwnedStream.getTracks().forEach(track=>track.stop());
+        recordingStream=null;recordingOwnedStream=null;
+        if(!hadCamera&&cameraStream)stopCamera();
+        resetRecordButton();
+        if(error.name==='NotAllowedError'||error.name==='PermissionDeniedError')notify('Allow camera and microphone access to record');
+        else if(error.name==='NotFoundError'||error.name==='DevicesNotFoundError')notify('No microphone was found on this device');
+        else notify('Could not start recording in this browser');
+      }
+    }
+    function downloadRecording(){
+      if(!recordedBlob||!recordingUrl){notify('Make a recording first');return}
+      const link=document.createElement('a');
+      link.href=recordingUrl;link.download=`ai-meet-recording-${new Date().toISOString().replace(/[:.]/g,'-')}.webm`;
+      document.body.appendChild(link);link.click();link.remove();
+    }
     document.getElementById('newMeeting').onclick=enter;
     document.getElementById('join').onclick=()=>{if(document.getElementById('code').value.trim())enter()};
-    document.getElementById('leave').onclick=()=>{stopCamera();meeting.classList.remove('active');dashboard.style.display='block';document.getElementById('sidepanel').classList.remove('active')};
+    document.getElementById('leave').onclick=()=>{if(activeRecorder&&activeRecorder.state==='recording'){discardRecording=true;activeRecorder.stop()}stopCamera();meeting.classList.remove('active');dashboard.style.display='block';document.getElementById('sidepanel').classList.remove('active')};
     choosePhoto.onclick=()=>photoFile.click();
     photoFile.onchange=()=>{
       const file=photoFile.files&&photoFile.files[0];
@@ -163,7 +271,21 @@
     };
     document.getElementById('schedule').onclick=()=>notify('Meeting scheduled');
     document.getElementById('copy').onclick=()=>notify('Meeting link copied');
-    document.getElementById('mic').onclick=e=>e.currentTarget.classList.toggle('off');
+    micButton.onclick=()=>{const muted=micButton.classList.toggle('off');if(recordingStream)recordingStream.getAudioTracks().forEach(track=>{track.enabled=!muted})};
+    recordButton.onclick=()=>{if(activeRecorder&&activeRecorder.state==='recording'){recordButton.disabled=true;activeRecorder.stop()}else startRecording()};
+    document.getElementById('closeReview').onclick=()=>reviewOverlay.classList.remove('active');
+    reviewOverlay.onclick=event=>{if(event.target===reviewOverlay)reviewOverlay.classList.remove('active')};
+    document.getElementById('downloadRecording').onclick=downloadRecording;
+    document.getElementById('gmailDraft').onclick=()=>{
+      if(!recordedBlob||!recordingUrl){notify('Make a recording first');return}
+      if(!recipientEmail.value.trim()||!recipientEmail.checkValidity()){recipientEmail.reportValidity();return}
+      downloadRecording();
+      const subject=encodeURIComponent('AI Meet recording for review');
+      const body=encodeURIComponent("Hi,\n\nI've attached the AI Meet recording for your review.\n\nPlease review the clip before sending.");
+      const url=`https://mail.google.com/mail/u/0/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail.value.trim())}&su=${subject}&body=${body}`;
+      window.open(url,'_blank','noopener');
+      notify('Recording downloaded. Attach it in Gmail, review, then send.');
+    };
     cameraButton.onclick=async()=>{
       if(cameraStream){stopCamera();notify('Camera turned off');return}
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){notify('Camera needs a secure browser connection');return}
