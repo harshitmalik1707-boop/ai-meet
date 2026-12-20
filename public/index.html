@@ -13,15 +13,18 @@
     .meeting{display:none;height:100vh;min-height:600px;background:#202124;color:#fff;grid-template-rows:64px 1fr 86px}.meeting.active{display:grid}.meeting-header{display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #303134}.meeting-header .brand-mark{width:32px;height:32px;padding:6px}.meeting-header .brand-name{color:#fff;font-size:18px}.meeting-header .brand{min-width:auto}.meeting-info{margin-left:28px;display:flex;flex-direction:column;gap:3px}.meeting-info strong{font-size:13px}.meeting-info span{color:#bdc1c6;font-size:11px}.meeting-actions{margin-left:auto}.meeting-actions button{height:36px;border:1px solid #4a4d52;background:#2d2f31;color:#fff;border-radius:18px;padding:0 12px}.meeting-stage{min-height:0;padding:14px 16px}.meeting-grid{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px}.mtile{position:relative;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.mtile .head{width:78px;height:84px;margin:0 0 -10px}.mtile .body{width:180px;height:110px;border-radius:90px 90px 16px 16px}.mtile.blue .head{background:#d3a98a}.mtile.blue .body{background:#dce4ea}.mtile.violet .head{background:#966849}.mtile.violet .body{background:#c9bed9}.mtile.mint .body{background:#557970}.mtile-name{position:absolute;left:10px;bottom:8px;font-size:12px}.toolbar{display:flex;align-items:center;justify-content:center;gap:7px;border-top:1px solid #303134}.toolbar button{width:44px;height:44px;border:0;border-radius:22px;background:#3c4043;color:#fff;font-size:17px}.toolbar .off{background:#ea4335}.toolbar .leave{width:58px;background:#ea4335}.sidepanel{display:none;position:absolute;right:16px;top:78px;bottom:100px;width:340px;background:#fff;color:#202124;border-radius:12px;z-index:20;padding:16px}.sidepanel.active{display:block}.sidepanel h3{margin:0 0 18px}.sidepanel p{font-size:13px;line-height:1.5}.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#202124;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px}
     @media(max-width:900px){.nav{display:none}.main{grid-template-columns:1fr}.hero{text-align:center;margin:auto}.hero p{margin-inline:auto}.actions{justify-content:center}.schedule{margin-inline:auto}.preview{max-width:620px;width:100%;margin:10px auto 40px}}
     .signin-overlay{display:none;position:fixed;inset:0;z-index:100;background:#20212480;align-items:center;justify-content:center;padding:20px}.signin-overlay.active{display:flex}.signin-card{width:min(420px,100%);background:#fff;border-radius:20px;padding:32px;box-shadow:0 24px 80px #20212455}.signin-card .brand{justify-content:center;min-width:0;margin-bottom:22px}.signin-card h2{margin:0;text-align:center;font-size:24px}.signin-card .subtitle{margin:8px 0 24px;text-align:center;color:#5f6368;font-size:14px}.signin-field{display:block;margin-bottom:14px}.signin-field span{display:block;margin-bottom:7px;color:#3c4043;font-size:12px;font-weight:700}.signin-field input{width:100%;height:48px;border:1px solid #dadce0;border-radius:8px;padding:0 13px;outline:none}.signin-field input:focus{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e815}.signin-row{display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;font-size:12px}.signin-row label{display:flex;align-items:center;gap:6px}.signin-row button{border:0;background:none;color:#1a73e8}.signin-submit{width:100%;height:48px;border:0;border-radius:24px;background:#1a73e8;color:#fff;font-weight:700}.signin-close{float:right;border:0;background:none;color:#5f6368;font-size:20px}.divider{display:flex;align-items:center;gap:10px;margin:18px 0;color:#9aa0a6;font-size:11px}.divider:before,.divider:after{content:"";height:1px;background:#e4e7eb;flex:1}.google-button{width:100%;height:46px;border:1px solid #dadce0;border-radius:24px;background:#fff;color:#3c4043;font-weight:650}
+    .profile-auth-note{margin:10px 0 16px;color:#5f6368;font-size:11px;line-height:1.45}
+    .avatar{position:relative;overflow:hidden}
+    .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
     .dashboard{background-color:#f2f5ff;background-image:radial-gradient(ellipse at 12% 10%,#dce8ff 0,transparent 35%),radial-gradient(ellipse at 88% 78%,#e4dcff 0,transparent 33%),linear-gradient(135deg,#f9fbff,#f1f3fc)}
     .header{background:#ffffffb8;backdrop-filter:blur(16px);border-bottom-color:#dfe5f0}
     .tile,.mtile{background-size:cover;background-position:center 38%;background-repeat:no-repeat}
     .tile:before,.mtile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07111a08 38%,#07111a8c);z-index:1}
     .tile .head,.tile .body,.tile .initials,.mtile .head,.mtile .body,.mtile .initials{display:none}
-    .tile.coral,.mtile.coral{background-image:url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=90")}
-    .tile.blue,.mtile.blue{background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=90")}
-    .tile.violet,.mtile.violet{background-image:url("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=90")}
-    .tile.mint,.mtile.mint{background-image:url("https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=90")}
+    .tile.coral{background-image:linear-gradient(145deg,#193c67,#101a2d)}
+    .tile.blue{background-image:linear-gradient(145deg,#172e58,#101a2d)}
+    .tile.violet{background-image:linear-gradient(145deg,#283056,#101a2d)}
+    .tile.mint{background-image:linear-gradient(145deg,#19454c,#101a2d)}
     .tile-name,.mtile-name{z-index:2;background:#11182780;padding:5px 8px;border-radius:6px;left:8px;bottom:8px}
     .self-tile{background:linear-gradient(145deg,#364968,#202a3c)!important}
     .self-tile:before{background:linear-gradient(180deg,#07111a08 38%,#07111a8c)}
@@ -55,6 +58,60 @@
     .review-gmail{background:#246be8;color:#fff}
     .review-download{background:#172640;color:#dce8fa}
     .review-note{font-size:11px;color:#91a2bc;line-height:1.45}
+    .feature-mark{position:relative;z-index:2;width:48px;height:48px;border-radius:14px;background:#1a2e4a;color:#90baff;display:grid;place-items:center;font-size:19px;font-weight:700}
+    .meeting-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-template-rows:1fr}
+    .waiting-tile{background:linear-gradient(145deg,#101d33,#0a1221);justify-content:center;gap:12px;color:#e4edfc}
+    .waiting-tile:before{display:none}
+    .waiting-icon{width:62px;height:62px;border-radius:20px;background:#142b4b;color:#8ab6ff;display:grid;place-items:center;font-size:27px}
+    .waiting-tile strong{font-size:15px}
+    .waiting-tile small{color:#99abc5}
+    .waiting-tile button{border:1px solid #35527c;background:#152947;color:#b8d2ff;border-radius:20px;padding:9px 14px}
+    .screen-share-card{position:relative;border-radius:10px;overflow:hidden;background:#030711;display:grid;place-items:center}
+    .screen-share-card video{width:100%;height:100%;object-fit:contain}
+    .screen-share-card span{position:absolute;left:10px;bottom:8px;background:#111827bb;padding:5px 8px;border-radius:6px;font-size:12px}
+    .captions{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:8;max-width:80%;background:#030711dd;color:#fff;border-radius:10px;padding:10px 16px;text-align:center}
+    .saved-meetings{margin-top:24px;text-align:left;max-width:480px}
+    .saved-meetings h3{margin:0 0 8px;font-size:14px;color:#d9e7ff}
+    .saved-meeting{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #253a5a;border-radius:10px;background:#0b1528;margin-top:8px}
+    .saved-meeting div{flex:1}
+    .saved-meeting strong{display:block;color:#eaf1ff;font-size:13px}
+    .saved-meeting small{color:#9baecb;font-size:11px}
+    .saved-meeting button{border:0;background:#18345d;color:#a9caff;border-radius:8px;padding:7px 10px}
+    .schedule-overlay{display:none;position:fixed;inset:0;z-index:110;background:#020617cc;align-items:center;justify-content:center;padding:18px}
+    .schedule-overlay.active{display:flex}
+    .schedule-card{width:min(440px,100%);background:#0d1729;color:#eef4ff;border:1px solid #293d5c;border-radius:18px;padding:22px}
+    .schedule-card h2{margin:0 0 8px;font-size:20px}
+    .schedule-card p{color:#aab8cf;font-size:13px;line-height:1.5}
+    .schedule-card label{display:block;margin:12px 0}
+    .schedule-card label span{display:block;margin:0 0 6px;font-size:12px}
+    .schedule-card input{width:100%;height:42px;border:1px solid #344866;border-radius:8px;padding:0 10px;background:#080f1c;color:#fff}
+    .schedule-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+    .schedule-actions button{height:40px;padding:0 14px;border:0;border-radius:8px}
+    .schedule-cancel{background:#172640;color:#dce8fa}
+    .schedule-save{background:#246be8;color:#fff}
+    .panel-actions{display:flex;gap:8px;margin-top:14px}
+    .panel-actions button{border:1px solid #35527c;background:#152947;color:#b8d2ff;border-radius:8px;padding:8px 10px}
+    .panel-invite{border:1px solid #35527c;background:#152947;color:#b8d2ff;border-radius:8px;padding:8px 10px}
+    .meeting-grid.compact-grid{grid-template-columns:1fr;grid-template-rows:1fr}
+    .chat-compose{display:flex;gap:6px}
+    .chat-compose button{flex:none}
+    .spotify-player{width:100%;height:152px;border:0;border-radius:12px;margin:12px 0 4px}
+    .music-copy{color:#aab8cf;font-size:12px;line-height:1.5}
+    .self-tile.bg-midnight{background:linear-gradient(145deg,#17263e,#080e19)!important}
+    .self-tile.bg-blue{background:linear-gradient(145deg,#1d4d7b,#0d1930)!important}
+    .self-tile.bg-violet{background:linear-gradient(145deg,#43335f,#11182b)!important}
+    .self-tile.bg-aurora{background:linear-gradient(145deg,#13535a,#102039 70%,#1d3764)!important}
+    .self-video{top:9%;left:8%;width:84%;height:82%;border-radius:14px}
+    .self-photo{width:clamp(120px,24vw,180px);height:clamp(120px,24vw,180px);inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #a9c7ff;box-shadow:0 12px 40px #02061799}
+    .background-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .background-options button{min-height:62px;border:1px solid #344866;border-radius:10px;color:#e5edfc;text-align:left;padding:9px;background:#111e33}
+    .background-options button.active{border-color:#80b2ff;box-shadow:0 0 0 2px #80b2ff33}
+    .background-options button span{display:block;color:#aab8cf;font-size:11px;margin-top:4px}
+    .emoji-picker{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+    .emoji-picker button{width:34px;height:32px;padding:0;border:1px solid #344866;border-radius:8px;background:#111e33;font-size:18px}
+    .local-chat-note{color:#91a2bc;font-size:11px;margin:0 0 8px}
+    .toolbar-icon{width:20px;height:20px;display:block}
+    #camera:not(.off) #cameraSlash{display:none}
     :root{color:#eef4ff;background:#050914}
     body{background:#050914}
     .dashboard{background-color:#050914;background-image:radial-gradient(ellipse at 12% 10%,#102650 0,transparent 37%),radial-gradient(ellipse at 88% 78%,#101d3c 0,transparent 34%),linear-gradient(135deg,#050914,#080f20 58%,#070b17);color:#eef4ff}
@@ -94,6 +151,7 @@
     .chat-compose input{background:transparent;color:#eef4ff}
     .chat-compose input::placeholder{color:#8798b2}
     @media(max-width:620px){.header{height:64px;padding:0 20px}.signin,.header .apps{display:none}.main{padding:28px 18px 40px}.hero h1{font-size:43px}.hero p{font-size:15px}.actions{flex-direction:column}.new,.joinbox{width:100%}.joinbox input{flex:1}.window{height:330px}.grid{height:220px}.grid .tile:nth-child(n+3){display:none}.summary{right:8px}.meeting-info span{display:none}.meeting-actions button{font-size:0;width:36px}.meeting-grid{grid-template-columns:1fr 1fr}.mtile:nth-child(n+3){display:none}.sidepanel{width:calc(100% - 16px);left:8px}.toolbar button:nth-child(3),.toolbar button:nth-child(5),.toolbar button:nth-child(8){display:none}}
+    @media(max-width:620px){.toolbar{justify-content:flex-start;overflow-x:auto;gap:4px;padding:0 6px}.toolbar button{flex:0 0 34px;width:34px;height:38px}.toolbar .leave{flex-basis:50px;width:50px}.toolbar button:nth-child(3),.toolbar button:nth-child(5),.toolbar button:nth-child(8){display:grid}.toolbar button:nth-child(11){display:none}}
   </style>
 </head>
 <body>
@@ -101,7 +159,7 @@
     <header class="header">
       <div class="brand"><div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="18" height="20" rx="4" fill="#03060d" stroke="#a9c7ff" stroke-width="2.2"/><path d="m21 12 8-5v18l-8-5z" fill="#050911" stroke="#6ea7ff" stroke-width="1.5" stroke-linejoin="round"/><path d="m10 3 .9 2.4L13 6.3l-2.1.9L10 9.5l-.9-2.3L7 6.3l2.1-.9z" fill="#91bdff"/></svg></div><span class="brand-name">AI Meet</span></div>
       <nav class="nav"><button>Solutions⌄</button><button>Resources⌄</button><button>Pricing</button></nav>
-      <div class="header-actions"><button class="signin" id="openSignIn">Sign in</button><button class="apps">•••</button><button class="avatar" id="profileSignIn">JD</button></div>
+      <div class="header-actions"><button class="signin" id="openSignIn">Profile</button><button class="apps">•••</button><button class="avatar" id="profileSignIn" aria-label="Edit profile"><span id="profileInitials">You</span><img id="profileImage" alt="" hidden></button></div>
     </header>
     <main class="main">
       <section class="hero">
@@ -109,16 +167,17 @@
         <h1>Meet brilliantly.<br>Stay <span>connected.</span></h1>
         <p>Crystal-clear video meetings with intelligent summaries, live notes, and insights that keep every conversation moving.</p>
         <div class="actions"><button class="new" id="newMeeting">● &nbsp; New meeting</button><div class="joinbox"><input id="code" placeholder="Enter a code"><button id="join">Join</button></div></div>
-        <button class="schedule" id="schedule">▦ &nbsp; Schedule for later</button>
+        <button class="schedule" id="schedule">▦ &nbsp; Schedule for tomorrow</button>
+        <section class="saved-meetings" id="savedMeetings" hidden><h3>Saved meetings</h3><div id="savedList"></div></section>
       </section>
       <section class="preview">
         <div class="window">
-          <div class="wtop"><div class="dots"><i></i><i></i><i></i></div><span>Product sync</span><span>•••</span></div>
+          <div class="wtop"><div class="dots"><i></i><i></i><i></i></div><span>Meeting preview</span><span>•••</span></div>
           <div class="grid">
-            <div class="tile coral"><div class="head"></div><div class="body"></div><span class="tile-name">Maya Chen</span></div>
-            <div class="tile blue"><div class="head"></div><div class="body"></div><span class="tile-name">Jordan Lee</span></div>
-            <div class="tile violet"><div class="head"></div><div class="body"></div><span class="tile-name">Alex Rivera</span></div>
-            <div class="tile mint"><div class="initials">PS</div><span class="tile-name">Priya Shah</span></div>
+            <div class="tile coral"><span class="feature-mark">CC</span><span class="tile-name">Live captions</span></div>
+            <div class="tile blue"><span class="feature-mark">✦</span><span class="tile-name">Copilot notes</span></div>
+            <div class="tile violet"><span class="feature-mark">▣</span><span class="tile-name">Share a screen</span></div>
+            <div class="tile mint"><span class="feature-mark">♫</span><span class="tile-name">Focus music</span></div>
           </div>
         </div>
         <div class="summary"><div class="summaryicon">✦</div><div><strong>Copilot summary</strong><p>Next steps: finalize launch timeline</p></div></div>
@@ -128,20 +187,20 @@
   <div class="meeting" id="meeting">
     <header class="meeting-header">
       <div class="brand"><div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="18" height="20" rx="4" fill="#03060d" stroke="#a9c7ff" stroke-width="2.2"/><path d="m21 12 8-5v18l-8-5z" fill="#050911" stroke="#6ea7ff" stroke-width="1.5" stroke-linejoin="round"/><path d="m10 3 .9 2.4L13 6.3l-2.1.9L10 9.5l-.9-2.3L7 6.3l2.1-.9z" fill="#91bdff"/></svg></div><span class="brand-name">AI Meet</span></div>
-      <div class="meeting-info"><strong>Product design sync</strong><span>10:32 AM · meet.ai/tdg-kvpm-qwx</span></div>
+      <div class="meeting-info"><strong id="meetingTitle">Instant meeting</strong><span id="meetingMeta"></span><span class="recording-status" id="recordingStatus" hidden>● Recording</span></div>
       <div class="meeting-actions"><button id="copy">⧉ &nbsp; Copy link</button></div>
     </header>
     <main class="meeting-stage">
       <div class="meeting-grid">
-        <div class="mtile coral"><div class="head"></div><div class="body"></div><span class="mtile-name">Maya Chen</span></div>
-        <div class="mtile self-tile" id="selfTile"><video class="self-video" id="selfVideo" autoplay playsinline muted hidden></video><img class="self-photo" id="selfPhoto" alt="Your selected meeting photo" hidden><span class="self-avatar" id="selfAvatar">JD</span><span class="self-hint" id="selfHint">Your camera is off<br>Turn it on below to preview your video</span><button class="photo-link" id="choosePhoto">Use a photo</button><input id="photoFile" type="file" accept="image/*" hidden><span class="mtile-name">You</span></div>
-        <div class="mtile violet"><div class="head"></div><div class="body"></div><span class="mtile-name">Alex Rivera</span></div>
-        <div class="mtile mint"><div class="initials">PS</div><span class="mtile-name">Priya Shah ♭</span></div>
+        <div class="mtile self-tile" id="selfTile"><video class="self-video" id="selfVideo" autoplay playsinline muted hidden></video><img class="self-photo" id="selfPhoto" alt="Your selected meeting photo" hidden><span class="self-avatar" id="selfAvatar"></span><span class="self-hint" id="selfHint">Set your name or photo in Profile<br>Turn on the camera below for a live preview</span><button class="photo-link" id="choosePhoto">Use a photo</button><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><span class="mtile-name" id="selfName">Your name</span></div>
+        <div class="mtile waiting-tile" id="waitingTile"><div class="waiting-icon">＋</div><strong>Waiting for others to join</strong><small>Share your meeting link to invite people</small><button id="inviteButton">Copy invite link</button></div>
+        <div class="screen-share-card" id="screenShareCard" hidden><video id="screenVideo" autoplay playsinline muted></video><span>You’re sharing your screen</span></div>
       </div>
-      <aside class="sidepanel" id="sidepanel"><h3 id="panelTitle">Copilot</h3><p><strong>Meeting summary</strong><br>The team approved the final designs and discussed the October rollout timeline.</p><p><strong>Copilot’s next steps</strong><br>1. Share the revised timeline<br>2. Confirm launch owners<br>3. Schedule the final review</p></aside>
+      <div class="captions" id="captionOverlay" hidden></div>
+      <aside class="sidepanel" id="sidepanel"><h3 id="panelTitle">Copilot</h3><div id="panelContent"></div></aside>
     </main>
     <footer class="toolbar">
-      <button id="mic" aria-label="Toggle microphone" title="Toggle microphone">♩</button><button id="camera" aria-label="Turn on camera" title="Turn on camera">●</button><button>CC</button><button id="share">▣</button><button id="record" aria-label="Start recording" title="Start recording">⏺</button><button id="copilot">✦</button><button id="chat">◫</button><button id="people">♙</button><button>•••</button><button class="leave" id="leave">☎</button>
+      <button id="mic" aria-label="Microphone muted" title="Turn microphone on" class="off">♩</button><button id="camera" class="off" aria-label="Turn on camera" title="Turn on camera"><svg class="toolbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/><path id="cameraSlash" d="m4 3 17 18"/></svg></button><button id="captions" aria-label="Turn on captions" title="Turn on captions">CC</button><button id="share" aria-label="Share screen" title="Share screen">▣</button><button id="effects" aria-label="Choose background" title="Background effects">▧</button><button id="record" aria-label="Start recording" title="Start recording">⏺</button><button id="copilot" aria-label="Open Copilot" title="Copilot">✦</button><button id="chat" aria-label="Open chat" title="Chat">◫</button><button id="people" aria-label="Show people" title="People">♙</button><button id="music" aria-label="Focus music" title="Focus sound">♫</button><button id="more" aria-label="More meeting options" title="More options">•••</button><button class="leave" id="leave" aria-label="Leave meeting" title="Leave meeting">☎</button>
     </footer>
   </div>
   <div class="toast" id="toast" hidden></div>
@@ -152,17 +211,14 @@
         <div class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="18" height="20" rx="4" fill="#03060d" stroke="#a9c7ff" stroke-width="2.2"/><path d="m21 12 8-5v18l-8-5z" fill="#050911" stroke="#6ea7ff" stroke-width="1.5" stroke-linejoin="round"/><path d="m10 3 .9 2.4L13 6.3l-2.1.9L10 9.5l-.9-2.3L7 6.3l2.1-.9z" fill="#91bdff"/></svg></div>
         <span class="brand-name">AI Meet</span>
       </div>
-      <h2 id="signinTitle">Sign in</h2>
-      <p class="subtitle">Use your account to join and manage meetings</p>
+      <h2 id="signinTitle">Your profile</h2>
+      <p class="subtitle">Choose the name and photo shown at the bottom of your meeting tile. Saved only in this browser.</p>
       <button class="google-button" id="googleSignIn">G &nbsp; Continue with Google</button>
-      <div class="divider">or</div>
-      <label class="signin-field"><span>Email address</span><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
-      <label class="signin-field"><span>Password</span><input id="password" type="password" placeholder="Enter password" autocomplete="current-password"></label>
-      <div class="signin-row">
-        <label><input type="checkbox" checked> Keep me signed in</label>
-        <button type="button" id="forgotPassword">Forgot password?</button>
-      </div>
-      <button class="signin-submit" id="signinSubmit">Sign in</button>
+      <p class="profile-auth-note" id="profileAuthNote">Google sign-in needs OAuth setup; you can still set a local profile below.</p>
+      <label class="signin-field"><span>Your name</span><input id="profileName" type="text" placeholder="Name shown to participants" autocomplete="name" maxlength="60" required></label>
+      <label class="signin-field"><span>Email (optional)</span><input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+      <label class="signin-field"><span>Profile photo (optional)</span><input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button class="signin-submit" id="saveProfile">Save profile</button>
     </div>
   </div>
   <div class="review-overlay" id="reviewOverlay" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
@@ -178,15 +234,95 @@
       <div class="review-actions"><button class="review-gmail" id="gmailDraft">Download &amp; open Gmail draft</button><button class="review-download" id="downloadRecording">Download recording</button></div>
     </section>
   </div>
+  <div class="schedule-overlay" id="scheduleOverlay" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle">
+    <section class="schedule-card">
+      <h2 id="scheduleTitle">Schedule a meeting</h2>
+      <p>Pick a time for tomorrow. The meeting link will be saved here so you can copy and share it.</p>
+      <label><span>Meeting name</span><input id="scheduledTitle" value="Team meeting" maxlength="60"></label>
+      <label><span>Date</span><input id="scheduledDate" type="date"></label>
+      <label><span>Time</span><input id="scheduledTime" type="time" value="10:00"></label>
+      <div class="schedule-actions"><button class="schedule-cancel" id="cancelSchedule">Cancel</button><button class="schedule-save" id="saveSchedule">Save meeting</button></div>
+    </section>
+  </div>
   <script>
-    const dashboard=document.getElementById('dashboard'),meeting=document.getElementById('meeting'),toast=document.getElementById('toast'),cameraButton=document.getElementById('camera'),selfVideo=document.getElementById('selfVideo'),selfPhoto=document.getElementById('selfPhoto'),selfAvatar=document.getElementById('selfAvatar'),selfHint=document.getElementById('selfHint'),photoFile=document.getElementById('photoFile'),choosePhoto=document.getElementById('choosePhoto'),recordButton=document.getElementById('record'),reviewOverlay=document.getElementById('reviewOverlay'),recordingPreview=document.getElementById('recordingPreview'),recipientEmail=document.getElementById('recipientEmail'),recordingDetails=document.getElementById('recordingDetails'),micButton=document.getElementById('mic');
-    let cameraStream=null;
+    const dashboard=document.getElementById('dashboard'),meeting=document.getElementById('meeting'),toast=document.getElementById('toast'),cameraButton=document.getElementById('camera'),selfVideo=document.getElementById('selfVideo'),selfPhoto=document.getElementById('selfPhoto'),selfAvatar=document.getElementById('selfAvatar'),selfHint=document.getElementById('selfHint'),photoFile=document.getElementById('photoFile'),choosePhoto=document.getElementById('choosePhoto'),selfTile=document.getElementById('selfTile'),selfName=document.getElementById('selfName'),profileNameInput=document.getElementById('profileName'),profileImage=document.getElementById('profileImage'),profileInitials=document.getElementById('profileInitials'),profilePhotoInput=document.getElementById('profilePhotoInput'),recordButton=document.getElementById('record'),recordingStatus=document.getElementById('recordingStatus'),reviewOverlay=document.getElementById('reviewOverlay'),recordingPreview=document.getElementById('recordingPreview'),recipientEmail=document.getElementById('recipientEmail'),recordingDetails=document.getElementById('recordingDetails'),micButton=document.getElementById('mic'),meetingGrid=document.querySelector('.meeting-grid'),sidePanel=document.getElementById('sidepanel'),panelTitle=document.getElementById('panelTitle'),panelContent=document.getElementById('panelContent');
+    let cameraStream=null,micStream=null,shareStream=null,speechRecognition=null,activeMeetingId='',activeMeetingTitle='Instant meeting';
+    let chatMessages=[];
     let selectedPhoto=false;
     let activeRecorder=null,recordingStream=null,recordingOwnedStream=null,recordingParts=[],recordedBlob=null,recordingUrl='',recordingStartedAt=0,discardRecording=false;
-    function enter(){dashboard.style.display='none';meeting.classList.add('active')}
+    let profile={name:'',email:'',photo:''},profilePhotoDraft='';
+    function savedMeetings(){const value=localStorage.getItem('aiMeet.savedMeetings');return value?JSON.parse(value):[]}
+    function saveMeetings(items){localStorage.setItem('aiMeet.savedMeetings',JSON.stringify(items));renderSavedMeetings()}
+    function makeMeetingId(){const bytes=new Uint8Array(4);crypto.getRandomValues(bytes);const value=Array.from(bytes,item=>item.toString(16).padStart(2,'0')).join('');return `${value.slice(0,4)}-${value.slice(4)}`}
+    function meetingUrl(id){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('meeting',id);return url.href}
+    function linkMeetingId(value){
+      const input=value.trim();
+      try{const parsed=new URL(input);const id=parsed.searchParams.get('meeting');if(id)return id;return parsed.pathname.split('/').filter(Boolean).pop()||''}catch{return input.replace(/\s+/g,'')}
+    }
+    async function copyText(value){
+      if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return}
+      const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('Clipboard access was denied');
+    }
+    function renderSavedMeetings(){
+      const items=savedMeetings(),container=document.getElementById('savedMeetings'),list=document.getElementById('savedList');
+      list.replaceChildren();container.hidden=items.length===0;
+      items.slice().sort((a,b)=>(a.scheduledAt||a.createdAt).localeCompare(b.scheduledAt||b.createdAt)).forEach(item=>{
+        const row=document.createElement('div');row.className='saved-meeting';
+        const info=document.createElement('div'),name=document.createElement('strong'),when=document.createElement('small');
+        name.textContent=item.title;when.textContent=item.scheduledAt?new Date(item.scheduledAt).toLocaleString():'Instant meeting · link saved';
+        const join=document.createElement('button');join.textContent='Join';join.onclick=()=>startMeeting(item.id,item.title);
+        const share=document.createElement('button');share.textContent='Copy link';share.onclick=()=>copyText(meetingUrl(item.id)).then(()=>notify('Meeting link copied')).catch(()=>notify('Could not copy link; check browser permissions'));
+        info.append(name,when);row.append(info,join,share);list.append(row);
+      });
+    }
+    function startMeeting(id=makeMeetingId(),title='Instant meeting',autoCamera=true){
+      activeMeetingId=id;activeMeetingTitle=title;
+      const items=savedMeetings(),existing=items.find(item=>item.id===id);
+      document.getElementById('meetingTitle').textContent=title;
+      document.getElementById('meetingMeta').textContent=`${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · ${id}`;
+      if(!existing){items.push({id,title,createdAt:new Date().toISOString()});localStorage.setItem('aiMeet.savedMeetings',JSON.stringify(items))}
+      history.replaceState(null,'',meetingUrl(id));
+      renderSavedMeetings();dashboard.style.display='none';meeting.classList.add('active');
+      if(autoCamera&&!cameraStream)startCameraPreview();
+    }
     function notify(text){toast.textContent=text;toast.hidden=false;setTimeout(()=>toast.hidden=true,1600)}
-    function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}selfVideo.srcObject=null;selfVideo.hidden=true;selfPhoto.hidden=!selectedPhoto;selfAvatar.hidden=selectedPhoto;selfHint.hidden=selectedPhoto;cameraButton.classList.remove('off');cameraButton.setAttribute('aria-label','Turn on camera');cameraButton.title='Turn on camera'}
-    function showCamera(stream){cameraStream=stream;selfVideo.srcObject=stream;selfVideo.hidden=false;selfPhoto.hidden=true;selfAvatar.hidden=true;selfHint.hidden=true;cameraButton.classList.add('off');cameraButton.setAttribute('aria-label','Turn off camera');cameraButton.title='Turn off camera'}
+    function initialsForName(name){return name.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0).toUpperCase()).join('')}
+    function applyProfile(){
+      const initials=initialsForName(profile.name);
+      profileInitials.textContent=initials||'You';profileInitials.hidden=Boolean(profile.photo);
+      profileImage.hidden=!profile.photo;if(profile.photo)profileImage.src=profile.photo;else profileImage.removeAttribute('src');
+      selfName.textContent=profile.name||'Your name';selfAvatar.textContent=initials;
+      selectedPhoto=Boolean(profile.photo);
+      if(profile.photo){selfPhoto.src=profile.photo;selfPhoto.hidden=Boolean(cameraStream);selfAvatar.hidden=true;selfHint.hidden=true}
+      else{selfPhoto.hidden=true;selfAvatar.hidden=Boolean(cameraStream);selfHint.hidden=Boolean(cameraStream);selfHint.textContent=profile.name?'Turn on the camera below for a live preview':'Set your name or photo in Profile\nTurn on the camera below for a live preview'}
+      const savedBackground=localStorage.getItem('aiMeet.background');if(savedBackground&&['bg-midnight','bg-blue','bg-violet','bg-aurora'].includes(savedBackground))selfTile.classList.add(savedBackground);
+    }
+    function photoDataUrl(file){
+      return new Promise((resolve,reject)=>{
+        if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)){reject(new Error('Choose a JPG, PNG, or WebP photo'));return}
+        if(file.size>5*1024*1024){reject(new Error('Choose a photo smaller than 5 MB'));return}
+        const reader=new FileReader();
+        reader.onerror=()=>reject(new Error('Could not read that photo'));
+        reader.onload=()=>{
+          const image=new Image();image.onerror=()=>reject(new Error('Could not open that photo'));
+          image.onload=()=>{
+            const scale=Math.min(1,640/Math.max(image.naturalWidth,image.naturalHeight)),canvas=document.createElement('canvas');
+            canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+            const context=canvas.getContext('2d');if(!context){reject(new Error('Photo preview is unavailable'));return}
+            context.drawImage(image,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.84));
+          };
+          image.src=reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function stopCamera(){if(cameraStream){const closingStream=cameraStream;closingStream.getTracks().forEach(track=>track.stop());if(micStream===closingStream)micStream=null;cameraStream=null}selfVideo.srcObject=null;selfVideo.hidden=true;selfPhoto.hidden=!selectedPhoto;selfAvatar.hidden=selectedPhoto;selfHint.hidden=selectedPhoto;cameraButton.classList.add('off');cameraButton.setAttribute('aria-label','Turn on camera');cameraButton.title='Turn on camera'}
+    function showCamera(stream){cameraStream=stream;selfVideo.srcObject=stream;selfVideo.hidden=false;selfPhoto.hidden=true;selfAvatar.hidden=true;selfHint.hidden=true;cameraButton.classList.remove('off');cameraButton.setAttribute('aria-label','Turn off camera');cameraButton.title='Turn off camera'}
+    async function startCameraPreview(){
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){notify('Camera needs a secure browser connection');return}
+      try{showCamera(await navigator.mediaDevices.getUserMedia({video:true,audio:false}))}
+      catch(error){if(error.name==='NotAllowedError'||error.name==='PermissionDeniedError')notify('Allow camera access to start your preview');else if(error.name==='NotFoundError'||error.name==='DevicesNotFoundError')notify('No camera was found; use a photo instead');else notify('Could not start camera. Check browser permissions')}
+    }
     function resetRecordButton(){recordButton.classList.remove('recording');recordButton.textContent='⏺';recordButton.disabled=false;recordButton.setAttribute('aria-label','Start recording');recordButton.title='Start recording'}
     function formatDuration(milliseconds){const seconds=Math.floor(milliseconds/1000);return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`}
     function showRecordingReview(blob){
@@ -202,8 +338,15 @@
       const hadCamera=Boolean(cameraStream);
       try{
         if(cameraStream){
-          recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
-          recordingStream=new MediaStream([...cameraStream.getVideoTracks(),...recordingOwnedStream.getAudioTracks()]);
+          if(!micStream){recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});micStream=recordingOwnedStream}
+          recordingStream=new MediaStream([...cameraStream.getVideoTracks(),...micStream.getAudioTracks()]);
+        }else if(micStream){
+          try{recordingOwnedStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false})}
+          catch(error){
+            if(error.name!=='NotFoundError'&&error.name!=='DevicesNotFoundError')throw error;
+            recordingStream=micStream;notify('No camera found; recording audio only');
+          }
+          if(recordingOwnedStream){cameraStream=recordingOwnedStream;showCamera(cameraStream);recordingStream=new MediaStream([...cameraStream.getVideoTracks(),...micStream.getAudioTracks()])}
         }else{
           try{recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true})}
           catch(error){
@@ -211,7 +354,7 @@
             recordingOwnedStream=await navigator.mediaDevices.getUserMedia({audio:true});
             notify('No camera found; recording audio only');
           }
-          recordingStream=recordingOwnedStream;
+          recordingStream=recordingOwnedStream;micStream=recordingOwnedStream;
           if(recordingStream.getVideoTracks().length)showCamera(recordingOwnedStream);
         }
         const hasVideo=recordingStream.getVideoTracks().length>0;
@@ -226,14 +369,15 @@
         activeRecorder.onerror=()=>notify('Recording stopped because the browser reported an error');
         activeRecorder.onstop=()=>{
           const blob=new Blob(recordingParts,{type:activeRecorder.mimeType||'video/webm'});
-          if(recordingOwnedStream)recordingOwnedStream.getAudioTracks().forEach(track=>track.stop());
           recordingStream=null;recordingOwnedStream=null;
+          recordingStatus.hidden=true;
           resetRecordButton();
           if(!discardRecording&&blob.size)showRecordingReview(blob);
           else if(!blob.size)notify('No recording data was captured');
           activeRecorder=null;
         };
         activeRecorder.start(1000);
+        recordingStatus.hidden=false;
         recordButton.classList.add('recording');
         recordButton.textContent='■';
         recordButton.setAttribute('aria-label','Stop recording');
@@ -241,7 +385,9 @@
         notify('Recording started');
       }catch(error){
         if(recordingOwnedStream)recordingOwnedStream.getTracks().forEach(track=>track.stop());
+        if(micStream===recordingOwnedStream)micStream=null;
         recordingStream=null;recordingOwnedStream=null;
+        recordingStatus.hidden=true;
         if(!hadCamera&&cameraStream)stopCamera();
         resetRecordButton();
         if(error.name==='NotAllowedError'||error.name==='PermissionDeniedError')notify('Allow camera and microphone access to record');
@@ -255,23 +401,153 @@
       link.href=recordingUrl;link.download=`ai-meet-recording-${new Date().toISOString().replace(/[:.]/g,'-')}.webm`;
       document.body.appendChild(link);link.click();link.remove();
     }
-    document.getElementById('newMeeting').onclick=enter;
-    document.getElementById('join').onclick=()=>{if(document.getElementById('code').value.trim())enter()};
-    document.getElementById('leave').onclick=()=>{if(activeRecorder&&activeRecorder.state==='recording'){discardRecording=true;activeRecorder.stop()}stopCamera();meeting.classList.remove('active');dashboard.style.display='block';document.getElementById('sidepanel').classList.remove('active')};
-    choosePhoto.onclick=()=>photoFile.click();
-    photoFile.onchange=()=>{
-      const file=photoFile.files&&photoFile.files[0];
-      if(!file)return;
-      if(!file.type.startsWith('image/')){notify('Choose an image file');photoFile.value='';return}
-      if(file.size>5*1024*1024){notify('Choose a photo smaller than 5 MB');photoFile.value='';return}
-      const reader=new FileReader();
-      reader.onload=()=>{stopCamera();selfPhoto.src=reader.result;selectedPhoto=true;selfPhoto.hidden=false;selfAvatar.hidden=true;selfHint.hidden=true;choosePhoto.textContent='Change photo'};
-      reader.onerror=()=>notify('Could not read that photo');
-      reader.readAsDataURL(file);
+    function openSchedule(){
+      const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+      const date=`${tomorrow.getFullYear()}-${String(tomorrow.getMonth()+1).padStart(2,'0')}-${String(tomorrow.getDate()).padStart(2,'0')}`;
+      const input=document.getElementById('scheduledDate');input.min=date;input.value=date;
+      document.getElementById('scheduleOverlay').classList.add('active');
+    }
+    function saveScheduledMeeting(){
+      const title=document.getElementById('scheduledTitle').value.trim(),date=document.getElementById('scheduledDate').value,time=document.getElementById('scheduledTime').value;
+      if(!title||!date||!time){notify('Add a meeting name, date, and time');return}
+      const scheduledAt=new Date(`${date}T${time}`);
+      if(Number.isNaN(scheduledAt.getTime())||scheduledAt.getTime()<=Date.now()){notify('Choose a future meeting time');return}
+      const id=makeMeetingId(),items=savedMeetings();
+      items.push({id,title,scheduledAt:scheduledAt.toISOString(),createdAt:new Date().toISOString()});
+      saveMeetings(items);document.getElementById('scheduleOverlay').classList.remove('active');notify('Meeting saved with a shareable link');
+    }
+    async function copyActiveMeetingLink(){
+      if(!activeMeetingId){notify('Start or join a meeting first');return}
+      try{await copyText(meetingUrl(activeMeetingId));notify('Meeting link copied')}
+      catch{notify('Could not copy link; check browser clipboard permissions')}
+    }
+    async function toggleScreenShare(){
+      const shareButton=document.getElementById('share'),card=document.getElementById('screenShareCard'),video=document.getElementById('screenVideo');
+      if(shareStream){stopScreenShare();return}
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){notify('Screen sharing is not available in this browser');return}
+      try{
+        shareStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+        video.srcObject=shareStream;card.hidden=false;shareButton.classList.add('off');shareButton.title='Stop sharing';shareButton.setAttribute('aria-label','Stop sharing screen');
+        shareStream.getVideoTracks()[0].addEventListener('ended',stopScreenShare,{once:true});
+        notify('You are sharing this screen on your device');
+      }catch(error){if(error.name==='NotAllowedError')notify('Screen sharing was cancelled');else notify('Could not start screen sharing')}
+    }
+    function stopScreenShare(){
+      const stream=shareStream;shareStream=null;
+      if(stream)stream.getTracks().forEach(track=>{track.onended=null;track.stop()});
+      document.getElementById('screenVideo').srcObject=null;document.getElementById('screenShareCard').hidden=true;
+      const button=document.getElementById('share');button.classList.remove('off');button.title='Share screen';button.setAttribute('aria-label','Share screen');
+    }
+    function stopCaptions(){
+      if(speechRecognition){const recognition=speechRecognition;speechRecognition=null;recognition.onend=null;recognition.stop()}
+      const button=document.getElementById('captions');button.classList.remove('off');button.title='Turn on captions';button.setAttribute('aria-label','Turn on captions');
+      document.getElementById('captionOverlay').hidden=true;
+    }
+    function toggleCaptions(){
+      if(speechRecognition){stopCaptions();return}
+      const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!Recognition){notify('Live captions are not supported in this browser');return}
+      const recognition=new Recognition();recognition.continuous=true;recognition.interimResults=true;
+      recognition.onresult=event=>{
+        let text='';
+        for(let index=event.resultIndex;index<event.results.length;index++)text+=event.results[index][0].transcript+' ';
+        const overlay=document.getElementById('captionOverlay');overlay.textContent=text.trim();overlay.hidden=!overlay.textContent;
+      };
+      recognition.onerror=event=>{if(event.error==='not-allowed')notify('Allow microphone access for captions');else notify('Live captions stopped')};
+      recognition.onend=()=>{if(speechRecognition===recognition)stopCaptions()};
+      try{recognition.start();speechRecognition=recognition;const button=document.getElementById('captions');button.classList.add('off');button.title='Turn off captions';button.setAttribute('aria-label','Turn off captions');notify('Live captions on')}
+      catch{notify('Could not start live captions')}
+    }
+    function panelParagraph(text){const paragraph=document.createElement('p');paragraph.textContent=text;panelContent.appendChild(paragraph);return paragraph}
+    function showPanel(kind,forceOpen=false){
+      const titles={chat:'In-call chat',people:'People (1)',copilot:'Copilot',music:'Focus sound',effects:'Background effects',more:'Meeting options'};
+      if(!forceOpen&&sidePanel.classList.contains('active')&&panelTitle.textContent===titles[kind]){sidePanel.classList.remove('active');return}
+      panelTitle.textContent=titles[kind];panelContent.replaceChildren();
+      if(kind==='chat'){
+        const note=document.createElement('p');note.className='local-chat-note';note.textContent='Chat is saved in this tab only; it is not sent to other participants yet.';panelContent.appendChild(note);
+        const messages=document.createElement('div');messages.className='chat-messages';
+        chatMessages.forEach(message=>{const line=document.createElement('p');line.textContent=`${message.author}: ${message.text}`;messages.appendChild(line)});
+        panelContent.appendChild(messages);
+        const emojiPicker=document.createElement('div');emojiPicker.className='emoji-picker';
+        ['😀','👍','❤️','🎉','👏','😂','🤔','👀'].forEach(emoji=>{const button=document.createElement('button');button.type='button';button.textContent=emoji;button.setAttribute('aria-label',`Add ${emoji}`);button.onclick=()=>{input.value+=emoji;input.focus()};emojiPicker.appendChild(button)});
+        const form=document.createElement('form');form.className='chat-compose';
+        const input=document.createElement('input');input.placeholder='Send a message';input.setAttribute('aria-label','Message');input.maxLength=500;
+        const send=document.createElement('button');send.type='submit';send.textContent='Send';
+        form.append(input,send);form.onsubmit=event=>{event.preventDefault();const text=input.value.trim();if(!text)return;chatMessages.push({author:'You',text});showPanel('chat',true)};panelContent.append(emojiPicker,form);
+      }else if(kind==='people'){
+        panelParagraph('Only you are connected in this local prototype. Share the meeting link to invite others.');
+        const invite=document.createElement('button');invite.className='panel-invite';invite.textContent='Copy meeting link';invite.onclick=copyActiveMeetingLink;panelContent.appendChild(invite);
+      }else if(kind==='copilot'){
+        panelParagraph('Copilot can help summarize a real meeting and list action items. Live meeting AI is not connected in this prototype.');
+        const tips=document.createElement('p');tips.textContent='Use the recording button to capture your local camera and microphone, then review the clip before sharing.';panelContent.appendChild(tips);
+      }else if(kind==='music'){
+        panelParagraph('Focus sound · Cherries & Daydreams on Spotify. Press play to start.');
+        const frame=document.createElement('iframe');frame.className='spotify-player';frame.title='Spotify focus music player';frame.src='https://open.spotify.com/embed/track/2i6veFyjDIodH3hgpkwxK6?utm_source=generator&theme=0';frame.loading='lazy';frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';frame.setAttribute('allowfullscreen','');panelContent.appendChild(frame);
+        const link=document.createElement('a');link.href='https://open.spotify.com/track/2i6veFyjDIodH3hgpkwxK6';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open in Spotify';link.style.color='#9fc4ff';panelContent.appendChild(link);
+      }else if(kind==='effects'){
+        panelParagraph('Choose a backdrop style for your local preview. The prototype frames your camera or photo against the selected scene; it does not remove the camera’s original background.');
+        const options=document.createElement('div');options.className='background-options';
+        const choices=[['bg-midnight','Midnight','Dark slate'],['bg-blue','Blue studio','Cool blue'],['bg-violet','Soft violet','Low contrast'],['bg-aurora','Aurora','Teal and navy']];
+        choices.forEach(([className,name,detail])=>{const button=document.createElement('button');button.type='button';button.className=className===localStorage.getItem('aiMeet.background')?'active':'';button.innerHTML=`${name}<span>${detail}</span>`;button.onclick=()=>{selfTile.classList.remove('bg-midnight','bg-blue','bg-violet','bg-aurora');selfTile.classList.add(className);localStorage.setItem('aiMeet.background',className);options.querySelectorAll('button').forEach(item=>item.classList.remove('active'));button.classList.add('active')};options.appendChild(button)});
+        panelContent.appendChild(options);
+      }else{
+        panelParagraph('Change the local meeting layout or copy the link to invite someone.');
+        const controls=document.createElement('div');controls.className='panel-actions';
+        const layout=document.createElement('button');layout.textContent='Toggle layout';layout.onclick=()=>meetingGrid.classList.toggle('compact-grid');
+        const link=document.createElement('button');link.textContent='Copy invite link';link.onclick=copyActiveMeetingLink;
+        controls.append(layout,link);panelContent.appendChild(controls);
+      }
+      sidePanel.classList.add('active');
+    }
+    document.getElementById('newMeeting').onclick=()=>startMeeting();
+    document.getElementById('join').onclick=()=>{
+      const id=linkMeetingId(document.getElementById('code').value);
+      if(!id){notify('Enter a meeting code or link');return}
+      const saved=savedMeetings().find(item=>item.id===id);
+      startMeeting(id,saved?saved.title:'Joined meeting');
     };
-    document.getElementById('schedule').onclick=()=>notify('Meeting scheduled');
-    document.getElementById('copy').onclick=()=>notify('Meeting link copied');
-    micButton.onclick=()=>{const muted=micButton.classList.toggle('off');if(recordingStream)recordingStream.getAudioTracks().forEach(track=>{track.enabled=!muted})};
+    document.getElementById('leave').onclick=()=>{
+      if(activeRecorder&&activeRecorder.state==='recording'){discardRecording=true;activeRecorder.stop()}
+      stopScreenShare();stopCaptions();stopCamera();
+      if(micStream){micStream.getTracks().forEach(track=>track.stop());micStream=null}
+      meeting.classList.remove('active');dashboard.style.display='block';sidePanel.classList.remove('active');
+      const url=new URL(location.href);url.searchParams.delete('meeting');history.replaceState(null,'',url.href);activeMeetingId='';renderSavedMeetings();
+    };
+    choosePhoto.onclick=()=>photoFile.click();
+    photoFile.onchange=async()=>{
+      const file=photoFile.files&&photoFile.files[0];if(!file)return;
+      try{profile.photo=await photoDataUrl(file);selectedPhoto=true;localStorage.setItem('aiMeet.profile',JSON.stringify(profile));applyProfile();choosePhoto.textContent='Change photo';notify('Profile photo saved on this browser')}
+      catch(error){notify(error.message)}
+      photoFile.value='';
+    };
+    profilePhotoInput.onchange=async()=>{
+      const file=profilePhotoInput.files&&profilePhotoInput.files[0];if(!file)return;
+      try{profilePhotoDraft=await photoDataUrl(file);notify('Profile photo ready to save')}
+      catch(error){profilePhotoDraft='';notify(error.message)}
+      profilePhotoInput.value='';
+    };
+    document.getElementById('schedule').onclick=openSchedule;
+    document.getElementById('cancelSchedule').onclick=()=>document.getElementById('scheduleOverlay').classList.remove('active');
+    document.getElementById('saveSchedule').onclick=saveScheduledMeeting;
+    document.getElementById('scheduleOverlay').onclick=event=>{if(event.target===event.currentTarget)event.currentTarget.classList.remove('active')};
+    document.getElementById('copy').onclick=copyActiveMeetingLink;
+    document.getElementById('inviteButton').onclick=copyActiveMeetingLink;
+    micButton.onclick=async()=>{
+      const isMuted=micButton.classList.contains('off');
+      if(!isMuted){
+        micButton.classList.add('off');micButton.setAttribute('aria-label','Microphone muted');micButton.title='Turn microphone on';
+        if(micStream)micStream.getAudioTracks().forEach(track=>{track.enabled=false});
+        if(recordingStream)recordingStream.getAudioTracks().forEach(track=>{track.enabled=false});
+        notify('Microphone muted');return;
+      }
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){notify('Microphone needs a secure browser connection');return}
+      try{
+        if(!micStream)micStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+        micStream.getAudioTracks().forEach(track=>{track.enabled=true});
+        if(recordingStream)recordingStream.getAudioTracks().forEach(track=>{track.enabled=true});
+        micButton.classList.remove('off');micButton.setAttribute('aria-label','Mute microphone');micButton.title='Mute microphone';notify('Microphone on');
+      }catch(error){if(error.name==='NotAllowedError'||error.name==='PermissionDeniedError')notify('Allow microphone access in browser settings');else notify('Could not start microphone')}
+    };
     recordButton.onclick=()=>{if(activeRecorder&&activeRecorder.state==='recording'){recordButton.disabled=true;activeRecorder.stop()}else startRecording()};
     document.getElementById('closeReview').onclick=()=>reviewOverlay.classList.remove('active');
     reviewOverlay.onclick=event=>{if(event.target===reviewOverlay)reviewOverlay.classList.remove('active')};
@@ -286,47 +562,37 @@
       window.open(url,'_blank','noopener');
       notify('Recording downloaded. Attach it in Gmail, review, then send.');
     };
-    cameraButton.onclick=async()=>{
+    cameraButton.onclick=()=>{
       if(cameraStream){stopCamera();notify('Camera turned off');return}
-      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){notify('Camera needs a secure browser connection');return}
-      try{
-        cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
-        selfVideo.srcObject=cameraStream;
-        selfVideo.hidden=false;
-        selfPhoto.hidden=true;
-        selfAvatar.hidden=true;
-        selfHint.hidden=true;
-        cameraButton.classList.add('off');
-        cameraButton.setAttribute('aria-label','Turn off camera');
-        cameraButton.title='Turn off camera';
-      }catch(error){
-        cameraStream=null;
-        stopCamera();
-        if(error.name==='NotAllowedError'||error.name==='PermissionDeniedError')notify('Allow camera access in your browser to show your video');
-        else if(error.name==='NotFoundError'||error.name==='DevicesNotFoundError')notify('No camera was found on this device');
-        else notify('Could not start camera. Check browser permissions');
-      }
+      startCameraPreview();
     };
-    document.getElementById('share').onclick=e=>e.currentTarget.classList.toggle('off');
-    const panel=document.getElementById('sidepanel'),title=document.getElementById('panelTitle');
-    document.getElementById('chat').onclick=()=>{title.textContent='In-call messages';panel.classList.toggle('active')};
-    document.getElementById('people').onclick=()=>{title.textContent='People (4)';panel.classList.toggle('active')};
-    document.getElementById('copilot').onclick=()=>{title.textContent='Copilot';panel.classList.toggle('active')};
+    document.getElementById('share').onclick=toggleScreenShare;
+    document.getElementById('captions').onclick=toggleCaptions;
+    document.getElementById('chat').onclick=()=>showPanel('chat');
+    document.getElementById('people').onclick=()=>showPanel('people');
+    document.getElementById('copilot').onclick=()=>showPanel('copilot');
+    document.getElementById('music').onclick=()=>showPanel('music');
+    document.getElementById('effects').onclick=()=>showPanel('effects');
+    document.getElementById('more').onclick=()=>showPanel('more');
     const signinOverlay=document.getElementById('signinOverlay');
-    const openSignin=()=>{signinOverlay.classList.add('active');document.getElementById('email').focus()};
+    const openSignin=()=>{profileNameInput.value=profile.name;document.getElementById('email').value=profile.email;profilePhotoDraft=profile.photo;signinOverlay.classList.add('active');profileNameInput.focus()};
     document.getElementById('openSignIn').onclick=openSignin;
     document.getElementById('profileSignIn').onclick=openSignin;
     document.getElementById('closeSignIn').onclick=()=>signinOverlay.classList.remove('active');
     signinOverlay.onclick=e=>{if(e.target===signinOverlay)signinOverlay.classList.remove('active')};
-    document.getElementById('forgotPassword').onclick=()=>notify('Password recovery link sent');
-    document.getElementById('googleSignIn').onclick=()=>{notify('Signed in with Google');signinOverlay.classList.remove('active');document.getElementById('profileSignIn').textContent='JD'};
-    document.getElementById('signinSubmit').onclick=()=>{
-      const email=document.getElementById('email').value.trim();
-      const password=document.getElementById('password').value;
-      if(!email||!password){notify('Enter your email and password');return}
-      notify('Signed in successfully');
-      signinOverlay.classList.remove('active');
+    document.getElementById('googleSignIn').onclick=()=>{document.getElementById('profileAuthNote').textContent='Google sign-in is not connected to this prototype. Enter your display name below and save a local profile.';profileNameInput.focus()};
+    document.getElementById('saveProfile').onclick=()=>{
+      const name=profileNameInput.value.trim(),email=document.getElementById('email').value.trim();
+      if(!name){profileNameInput.reportValidity();notify('Enter the name to show in your meeting');return}
+      const emailInput=document.getElementById('email');if(email&&!emailInput.checkValidity()){emailInput.reportValidity();return}
+      profile={name,email,photo:profilePhotoDraft||profile.photo};localStorage.setItem('aiMeet.profile',JSON.stringify(profile));applyProfile();
+      document.getElementById('profileAuthNote').textContent='Profile is saved only in this browser; Google sign-in is not connected.';
+      signinOverlay.classList.remove('active');notify('Profile saved on this browser');
     };
+    const storedProfile=localStorage.getItem('aiMeet.profile');if(storedProfile)profile=JSON.parse(storedProfile);applyProfile();
+    renderSavedMeetings();
+    const sharedMeetingId=new URL(location.href).searchParams.get('meeting');
+    if(sharedMeetingId){const saved=savedMeetings().find(item=>item.id===sharedMeetingId);startMeeting(sharedMeetingId,saved?saved.title:'Joined meeting',false)}
   </script>
 </body>
 </html>
